@@ -2928,6 +2928,13 @@ const rsPair = (s, r) => `${s ? esc(s) : '<span class="iv-dim">-</span>'} <span 
 const rsNum = id => id ? `#${id}` : "";
 
 // ── receiver setup ───────────────────────────────────────────────────────────
+// An order: r.want houses to add, counted from r.base (what the receiver owned when the
+// order started; null until its script has seen the order).
+const rsGot = (r, owns = r.owns) => r.base == null ? 0 : Math.max(0, owns - r.base);
+const rsFull = r => !!r.want && r.base != null && r.owns - r.base >= r.want;
+// A stocked card: saving it with nothing changed orders the same again.
+const rsAgain = r => rsState(r)[0] === "full";
+
 // Where a receiver is right now, worked out from the restock lists: [class, label, detail].
 function rsState(r) {
     const D = rsD();
@@ -2940,7 +2947,7 @@ function rsState(r) {
     if (!rsHasFile(r.house)) return ["nofile", "Not restocking", "no house file"];
     const w = D.waitingReceivers.find(x => x.name === r.name);
     if (w) return ["queue", "Waiting for sender", rsNum(w.id)];
-    if (r.owns >= r.want) return ["full", "Stocked", ""];
+    if (rsFull(r)) return ["full", "Stocked", ""];
     return ["idle", "Not running", ago(Date.now() - r.seenAt)];
 }
 const RS_ORDER = { setup: 0, nofile: 1, run: 2, queue: 3, idle: 4, full: 5 };
@@ -2956,27 +2963,29 @@ function rsTop(r, d) {
     let sender;
     if (slot) {
         sender = `${rsAv(slot.sender, "rs-big")}<b>${esc(slot.sender)}</b><small>${rsBucks(slot.bucks)}</small>`;
-    } else if (st && r.owns >= r.want) {
+    } else if (st && rsFull(r)) {
         sender = `${rsAv(st.sender, "rs-big")}<b>${esc(st.sender)}</b><small>${rsBucks(st.bucks)} left</small>`;
     } else {
-        const n = (d.want || 0) - r.owns, cost = rsHouse(d.house)?.cost;
+        // a finished order starts over when it's saved again; a running one counts what it already got
+        const same = (d.house || "") === (r.house || "") && (d.want || 0) === (r.want || 0);
+        const n = rsFull(r) ? (same ? 0 : d.want || 0) : (d.want || 0) - rsGot(r), cost = rsHouse(d.house)?.cost;
         const line = !d.house || !d.want ? "pick a house and how many below"
             : !rsHasFile(d.house) ? "there's no file for that house"
             : n > 0 ? `next free sender clones <strong>${n}</strong> × ${esc(d.house)}${cost ? `<br>about ${rsBucks(cost * n)}` : ""}`
-            : "nothing to clone, it owns enough";
+            : "nothing to clone, it got them all";
         sender = `<div class="avatar rs-big fallback nobody">?</div><b class="iv-dim">No sender yet</b><small>${line}</small>`;
     }
-    // the bar: houses the receiver owns out of what it should own (live while trading)
-    const [cls] = rsState(r), want = slot ? slot.target : d.want || r.want || 0, owns = slot ? slot.final : r.owns;
-    const pct = want ? Math.min(100, owns / want * 100) : 0;
-    return `<div class="rs-bar">${rsStateHtml(r)}<div class="rs-prog ${cls}" title="${owns} of ${want || "?"} houses"><i style="width:${pct}%"></i></div></div>
+    // the bar: houses the receiver got out of the houses to add (live while trading)
+    const [cls] = rsState(r), want = d.want || r.want || 0, got = rsGot(r, slot ? Math.max(slot.final, r.owns) : r.owns);
+    const pct = want ? Math.min(100, got / want * 100) : 0;
+    return `<div class="rs-bar">${rsStateHtml(r)}<div class="rs-prog ${cls}" title="${got} of ${want || "?"} houses"><i style="width:${pct}%"></i></div></div>
         <div class="rs-pc"><div class="rs-side s"><span>Sender</span>${sender}</div><i></i>
         <div class="rs-side r"><span>Receiver</span>${rsAv(r.name, "rs-big")}<b>${esc(r.name)}</b>
             <small>owns <strong>${r.owns}</strong> houses · seen ${ago(Date.now() - r.seenAt)}</small></div></div>`;
 }
 
 function rsAcctRow(r) {
-    const [cls] = rsState(r);
+    const [cls] = rsState(r), full = cls === "full", saved = RS.saved === r.name;
     const names = rsD().houseFiles.map(h => h.name), known = names.includes(r.house);
     const opts = [...names, ...(r.house && !known ? [r.house] : [])];
     return `<div class="rs-el${cls === "setup" ? " new" : ""}" data-rs-acct="${esc(r.name)}">
@@ -2987,20 +2996,20 @@ function rsAcctRow(r) {
                     ${r.house ? "" : `<option value="" selected disabled>Pick a house…</option>`}
                     ${opts.map(h => `<option value="${esc(h)}"${h === r.house ? " selected" : ""}>${esc(h)}${names.includes(h) ? "" : " (no file)"}</option>`).join("")}
                 </select>
-                <label class="in rs-num" title="How many houses the receiver should own"><input type="number" min="1" max="999" step="1" inputmode="numeric"
+                <label class="in rs-num" title="How many houses to add to the receiver"><input type="number" min="1" max="999" step="1" inputmode="numeric"
                     data-f="want" value="${r.want ?? ""}" placeholder="10" aria-label="Houses wanted"><span>wanted</span></label>
             </div>
             <div class="rs-btns">
-                <button type="button" class="rs-rm" data-rs-rm${cls === "full" ? "" : " hidden"}>Remove</button>
-                <button type="button" class="rs-save${RS.saved === r.name ? " saved" : ""}" data-rs-save disabled>${RS.saved === r.name ? "Saved ✓" : "Save"}</button>
+                <button type="button" class="rs-rm" data-rs-rm${full ? "" : " hidden"}>Remove</button>
+                <button type="button" class="rs-save${saved ? " saved" : ""}" data-rs-save${saved || !full ? " disabled" : ""}>${saved ? "Saved ✓" : full ? "Restock again" : "Save"}</button>
             </div>
         </div>
     </div>`;
 }
 
 // What the cards are built from; when it changes (a receiver came or went, a setup or
-// the house list changed) the cards are rebuilt, otherwise only their tops are patched.
-const rsCardsKey = () => JSON.stringify([rsD().receivers.map(r => [r.name, r.house, r.want]), rsD().houseFiles.map(h => h.name)]);
+// the house list changed, an order filled up) the cards are rebuilt, otherwise only their tops are patched.
+const rsCardsKey = () => JSON.stringify([rsD().receivers.map(r => [r.name, r.house, r.want, rsAgain(r)]), rsD().houseFiles.map(h => h.name)]);
 
 function renderRsAccts() {
     const all = rsD().receivers;
@@ -3032,7 +3041,16 @@ const rsDraft = el => ({ house: rsField(el, "house").value, want: Number(rsField
 function rsRedrawTop(el, r) {
     const top = el.querySelector("[data-rs-top]"), html = rsTop(r, rsDraft(el));
     if (top.rsHtml !== html) top.innerHTML = top.rsHtml = html;
-    el.querySelector("[data-rs-rm]").hidden = rsState(r)[0] !== "full";
+    el.querySelector("[data-rs-rm]").hidden = !rsAgain(r);
+    rsSaveBtn(el, r);
+}
+// Save lights up for a changed setup, and on a stocked card to order the same again.
+function rsSaveBtn(row, r) {
+    const btn = row.querySelector("[data-rs-save]");
+    if (row.rsBusy || btn.classList.contains("armed") || btn.classList.contains("saved")) return;
+    const again = !rsDirty(row, r) && rsAgain(r);
+    btn.disabled = !rsDirty(row, r) && !again;
+    btn.textContent = again ? "Restock again" : "Save";
 }
 // Redraws only the card tops, so a half-typed setup in the boxes isn't wiped.
 function rsPatchAccts() {
@@ -3049,15 +3067,21 @@ const rsEditing = () => [...document.querySelectorAll("#rsAccts [data-rs-acct]")
     return row.contains(document.activeElement) || (r && rsDirty(row, r));
 });
 
-async function rsSave(row) {
+async function rsSave(row, typed) {
     const r = rsAcct(row.dataset.rsAcct), btn = row.querySelector("[data-rs-save]");
-    if (!r || row.rsBusy || !rsDirty(row, r)) return;
+    if (!r || row.rsBusy) return;
+    // nothing changed: only a stocked card goes on (the same order again), and never from Enter
+    const again = !rsDirty(row, r);
+    if (again && (typed || !rsAgain(r))) return;
     const house = rsField(row, "house").value, raw = rsField(row, "want").value.trim(), want = Number(raw);
     // a bad box just goes red, no message
     const badHouse = !house, badWant = !/^\d+$/.test(raw) || want < 1 || want > 999;
     rsField(row, "house").classList.toggle("bad", badHouse);
     rsField(row, "want").closest(".in").classList.toggle("bad", badWant);
     if (badHouse || badWant) return;
+    if (again && !rsArm(btn, "Sure?")) return;
+    clearTimeout(btn.rsT);
+    btn.classList.remove("armed");
     btn.disabled = row.rsBusy = true;
     btn.textContent = "Saving…";
     const mine = session;
@@ -3065,8 +3089,7 @@ async function rsSave(row) {
     row.rsBusy = false;
     if (!rsAnswer(res, mine)) {
         if (mine !== session || !btn.isConnected) return;
-        btn.disabled = false;
-        btn.textContent = "Save";
+        rsSaveBtn(row, r);
         btn.title = RS.err;
         return;
     }
@@ -3415,10 +3438,10 @@ $("rsAccts").addEventListener("input", e => {
     if (!r) return;
     rsRedrawTop(row, r);
     const save = row.querySelector("[data-rs-save]");
-    save.disabled = !rsDirty(row, r);
-    save.classList.remove("saved");
-    save.textContent = "Save";
+    clearTimeout(save.rsT);
+    save.classList.remove("saved", "armed");
     save.title = "";
+    rsSaveBtn(row, r);
     e.target.closest(".in")?.classList.remove("bad");
 });
 $("rsHText").addEventListener("input", rsHouseText);
@@ -3438,7 +3461,7 @@ $("rsHText").addEventListener("drop", e => {
 });
 $("rsAccts").addEventListener("keydown", e => {
     const row = e.key === "Enter" && e.target.matches("input.in, .in input") && e.target.closest("[data-rs-acct]");
-    if (row) rsSave(row);
+    if (row) rsSave(row, true);
 });
 
 // Running timers tick every second without redrawing the page.
