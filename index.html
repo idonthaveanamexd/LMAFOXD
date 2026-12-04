@@ -1117,12 +1117,18 @@ const WEBHOOKS = [
     ["chat_log",  "Chat logs", ""],
 ];
 const TABS = [["accounts", "Accounts"], ["messages", "Messages"], ["adverts", "Adverts"], ["positions", "Positions"], ["general", "General"]];
+// Door positions per Trading Hub: the script uses the list of the hub it is in, and picks
+// the hub by hours played (over 200 hours: v2, otherwise the regular one).
+const POS_LISTS = [
+    ["saved_positions", "Trading Hub v2", "Accounts with more than 200 hours played trade here."],
+    ["saved_positions_regular", "Trading Hub (regular)", "Accounts with 200 hours played or less trade here (and any account whose hours aren't known yet)."],
+];
 const RE_GROUP = /^[A-Za-z0-9_]{1,40}$/, RE_ACCOUNT = /^[A-Za-z0-9_]{3,20}$/,
       RE_HOUSE = /^[A-Za-z0-9_ -]{1,60}$/, RE_SET = /^[A-Za-z0-9_ -]{1,40}$/;
 
 const S = {
     view: "inv", loaded: false, busy: false, version: 0, savedAt: 0, doc: null, base: "", history: [],
-    tab: "accounts", set: "Default", q: "", sel: new Set(), open: new Set(), openCats: new Set(), posText: null, posErr: "", msg: null,
+    tab: "accounts", set: "Default", q: "", sel: new Set(), open: new Set(), openCats: new Set(), posText: {}, posErr: {}, msg: null,
 };
 let IMP = null;   // import dialog state
 
@@ -1134,7 +1140,7 @@ const toLines = text => text.split("\n").map(s => s.trim()).filter(Boolean);
 const blankWebhooks = () => Object.fromEntries(WEBHOOKS.map(([k]) => [k, ""]));
 const blankDoc = () => ({
     defaults: { suggestion_range_offset: 3, dont_trade_for_more_than: 120 },
-    message_sets: { Default: {} }, house_adverts: {}, saved_positions: [], groups: {},
+    message_sets: { Default: {} }, house_adverts: {}, saved_positions: [], saved_positions_regular: [], groups: {},
 });
 
 // Fills in anything missing so the editor never has to check.
@@ -1158,11 +1164,13 @@ function normalize(doc) {
     return doc;
 }
 
-function settingsDirty() { return !!S.doc && (JSON.stringify(S.doc) !== S.base || !!S.posErr); }
+// "Trading Hub v2: Line 3 isn't …" for each list with a parse error.
+const posErrors = () => POS_LISTS.filter(([k]) => S.posErr[k]).map(([k, name]) => `${name}: ${S.posErr[k]}`);
+function settingsDirty() { return !!S.doc && (JSON.stringify(S.doc) !== S.base || posErrors().length > 0); }
 
 function resetSettings() {
     Object.assign(S, { loaded: false, busy: false, version: 0, savedAt: 0, doc: null, base: "", history: [],
-        q: "", posText: null, posErr: "", msg: null });
+        q: "", posText: {}, posErr: {}, msg: null });
     S.sel.clear(); S.open.clear(); S.openCats.clear();
     IMP = null;
     closeModal();
@@ -1241,7 +1249,7 @@ function adopt(body) {
     if (body.history) S.history = body.history;
     S.doc = normalize(body.doc ? body.doc : blankDoc());
     S.base = JSON.stringify(S.doc);
-    S.posText = null; S.posErr = "";
+    S.posText = {}; S.posErr = {};
     S.sel.clear();
     if (!S.doc.message_sets[S.set]) S.set = "Default";
     if (!S.version) {
@@ -1493,15 +1501,20 @@ const elveWarning = lines => {
 
 // Positions ───────────────────────────────────────────────────────────────────
 const cfText = p => `CFrame.new(${p.join(", ")})`;
+const posPill = n => `s-pill${n ? "" : " warn"}`;
 function positionsTab() {
-    const text = S.posText ?? S.doc.saved_positions.map(cfText).join("\n");
-    return `<div class="card">
-        <h2>Door positions <span class="s-pill" id="posCount">${plural(S.doc.saved_positions.length, "position")}</span></h2>
-        <textarea class="ta" id="posTa" title="One CFrame.new(…) per line; the script picks one per server" style="margin-top:10px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;white-space:pre;overflow-x:auto"
-            rows="${Math.min(20, Math.max(6, S.doc.saved_positions.length + 2))}" spellcheck="false"
+    return POS_LISTS.map(([k, name, who]) => {
+        const list = S.doc[k];
+        const text = S.posText[k] ?? list.map(cfText).join("\n");
+        return `<div class="card">
+        <h2>${esc(name)} door positions <span class="${posPill(list.length)}" id="posCount_${k}">${plural(list.length, "position")}</span></h2>
+        <p class="s-hint">${esc(who)} With no positions here, accounts in this hub stay parked out of sight and don't trade.</p>
+        <textarea class="ta" data-pos="${k}" title="One CFrame.new(…) per line; the script picks one per server" style="margin-top:10px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;white-space:pre;overflow-x:auto"
+            rows="${Math.min(20, Math.max(6, list.length + 2))}" spellcheck="false"
             placeholder="CFrame.new(6013.0, 10359.6, -12006.0, 0.0088, 0, -0.9999, 0, 1, 0, 0.9999, 0, 0.0088)">${esc(text)}</textarea>
-        <div class="s-note s-bad" id="posErr">${esc(S.posErr)}</div>
+        <div class="s-note s-bad" id="posErr_${k}">${esc(S.posErr[k] || "")}</div>
     </div>`;
+    }).join("");
 }
 function parsePositions(text) {
     const out = [];
@@ -1581,13 +1594,16 @@ $("setBody").addEventListener("input", e => {
         card.querySelector("[data-elve]").textContent = elveWarning(lines);
         return changed();
     }
-    if (t.id === "posTa") {
-        S.posText = t.value;
+    if (t.dataset.pos) {
+        const k = t.dataset.pos;
+        S.posText[k] = t.value;
         const r = parsePositions(t.value);
-        S.posErr = r.err || "";
-        if (r.list) S.doc.saved_positions = r.list;
-        $("posErr").textContent = S.posErr;
-        $("posCount").textContent = plural(S.doc.saved_positions.length, "position");
+        S.posErr[k] = r.err || "";
+        if (r.list) S.doc[k] = r.list;
+        $("posErr_" + k).textContent = S.posErr[k];
+        const pill = $("posCount_" + k);
+        pill.textContent = plural(S.doc[k].length, "position");
+        pill.className = posPill(S.doc[k].length);
         return changed();
     }
     if (t.dataset.def) {
@@ -1636,7 +1652,7 @@ const ACTIONS = {
     forceSave: el => save(Number(el.dataset.v)),
     discard: () => {
         if (!confirm("Throw away all changes since the last save?")) return;
-        S.doc = JSON.parse(S.base); S.posText = null; S.posErr = ""; S.msg = null;
+        S.doc = JSON.parse(S.base); S.posText = {}; S.posErr = {}; S.msg = null;
         renderSettings();
     },
     reload: () => {
@@ -1858,9 +1874,10 @@ $("setView").addEventListener("click", e => {
 // ── saving ───────────────────────────────────────────────────────────────────
 async function save(overVersion) {
     if (S.busy) return;
-    if (S.posErr) {
+    const posBad = posErrors();
+    if (posBad.length) {
         S.tab = "positions"; renderSettings();
-        return say("bad", "Fix the positions first: " + esc(S.posErr));
+        return say("bad", "Fix the positions first: " + esc(posBad.join(" · ")));
     }
     S.busy = true;
     $("setSave").textContent = "Saving…";
@@ -2094,7 +2111,7 @@ function msgTable(m) {
 // settings.lua as a Lua table -> the pieces the site keeps.
 function fromLua(t) {
     if (!isObj(t)) throw new Error("This file doesn't hold a settings table");
-    const r = { defaults: {}, messages: null, adverts: {}, positions: null, groups: {}, acctSets: {}, notes: [] };
+    const r = { defaults: {}, messages: null, adverts: {}, positions: null, positionsRegular: null, groups: {}, acctSets: {}, notes: [] };
     for (const k of DEFAULT_KEYS) if (isObj(t.defaults) && typeof t.defaults[k] === "number") r.defaults[k] = t.defaults[k];
     if (t.messages && typeof t.messages === "object") r.messages = msgTable(t.messages);
     for (const [h, v] of pairsOf(t.house_adverts)) {
@@ -2102,14 +2119,17 @@ function fromLua(t) {
         if (!RE_HOUSE.test(h)) r.notes.push(`House "${h}" skipped: odd characters in its name`);
         else if (l.length) r.adverts[h] = l;
     }
-    if (Array.isArray(t.saved_positions)) {
-        r.positions = [];
-        for (const p of t.saved_positions) {
+    const cfList = list => {
+        const out = [];
+        for (const p of list) {
             const ok = p && p.__call === "CFrame.new" && p.args.every(x => typeof x === "number") && (p.args.length === 12 || p.args.length === 3);
-            if (ok) r.positions.push(p.args.length === 3 ? [...p.args, 1, 0, 0, 0, 1, 0, 0, 0, 1] : p.args);
+            if (ok) out.push(p.args.length === 3 ? [...p.args, 1, 0, 0, 0, 1, 0, 0, 0, 1] : p.args);
             else r.notes.push("A position that isn't CFrame.new(…) with 12 numbers was skipped");
         }
-    }
+        return out;
+    };
+    if (Array.isArray(t.saved_positions)) r.positions = cfList(t.saved_positions);
+    if (Array.isArray(t.saved_positions_regular)) r.positionsRegular = cfList(t.saved_positions_regular);
     for (const [g, grp] of pairsOf(t.users)) {
         if (!isObj(grp)) continue;
         if (!RE_GROUP.test(g)) { r.notes.push(`Group "${g}" skipped: odd characters in its name`); continue; }
@@ -2149,9 +2169,10 @@ function applyImport(doc, r, o, st) {
         if (had && had !== h) doc.house_adverts = renameKey(doc.house_adverts, had, h);
         doc.house_adverts[h] = clone(l);
     }
-    if (o.positions && r.positions && r.positions.length) {
-        if (JSON.stringify(doc.saved_positions) !== JSON.stringify(r.positions)) st.positions = r.positions.length;
-        doc.saved_positions = clone(r.positions);
+    if (o.positions) for (const [k, list] of [["saved_positions", r.positions], ["saved_positions_regular", r.positionsRegular]]) {
+        if (!list || !list.length) continue;
+        if (JSON.stringify(doc[k]) !== JSON.stringify(list)) st.positions[k] = list.length;
+        doc[k] = clone(list);
     }
     if (o.accounts) for (const [g, G] of Object.entries(r.groups)) {
         if (!doc.groups[g]) { doc.groups[g] = { webhooks: blankWebhooks(), accounts: {} }; st.groupsNew.push(g); }
@@ -2178,7 +2199,7 @@ function applyImport(doc, r, o, st) {
 function importResult() {
     const doc = clone(S.doc);
     const st = { added: [], changed: [], moved: [], same: 0, groupsNew: [], webhooks: new Set(), housesNew: [],
-        housesChanged: [], messages: 0, positions: 0, general: false, ownSets: [] };
+        housesChanged: [], messages: 0, positions: {}, general: false, ownSets: [] };
     for (const f of IMP.files) if (f.data) applyImport(doc, f.data, IMP.opts, st);
     return { doc, st };
 }
@@ -2188,7 +2209,7 @@ function openImport() {
     IMP = { files: [], opts: {
         accounts: true, adverts: true,
         messages: !Object.keys(D.message_sets.Default).length,
-        positions: !D.saved_positions.length,
+        positions: !D.saved_positions.length && !D.saved_positions_regular.length,
         general: !S.version,
     } };
     renderImport();
@@ -2217,7 +2238,7 @@ function renderImport() {
         if (st.housesChanged.length) li.push(`Adverts replaced for: ${esc(st.housesChanged.join(", "))}`);
         if (st.ownSets.length) li.push(`Accounts with their own messages (each gets a set named after it): ${esc(st.ownSets.join(", "))}`);
         if (st.messages) li.push(`Default messages replaced (${plural(st.messages, "category")})`);
-        if (st.positions) li.push(`Positions replaced (${st.positions})`);
+        for (const [k, name] of POS_LISTS) if (st.positions[k]) li.push(`${esc(name)} positions replaced (${st.positions[k]})`);
         if (st.general) li.push("General numbers replaced");
         preview = `<h3 style="margin-top:18px">What changes</h3>${li.length ? `<ul class="s-list">${li.map(x => `<li>${x}</li>`).join("")}</ul>`
             : `<p class="s-hint">Nothing: the editor already matches.</p>`}`;
@@ -2233,7 +2254,7 @@ function renderImport() {
         ${opt("accounts", "Accounts, groups and webhooks", "Adds new accounts and updates the house, min accept and own numbers of ones already here. Message sets picked on the site are kept.")}
         ${opt("adverts", "Adverts", "Adds new houses and replaces the adverts of houses in the file.")}
         ${opt("messages", "Messages", "Replaces the Default message set with the file's messages.")}
-        ${opt("positions", "Positions", "Replaces the door positions.")}
+        ${opt("positions", "Positions", "Replaces the door positions of each Trading Hub the file has some for: saved_positions is Trading Hub v2, saved_positions_regular the regular one.")}
         ${opt("general", "General numbers", "Replaces suggestion range, message delay, etc.")}
         ${preview}
         <div class="s-foot"><button class="btn" data-act="closeModal">Cancel</button>
@@ -2246,7 +2267,9 @@ function summarize(r) {
         `${plural(accts, "account")} in ${Object.keys(r.groups).join(", ") || "no groups"}`,
         plural(Object.keys(r.adverts).length, "house"),
         r.messages ? plural(Object.keys(r.messages).length, "message category") : "no messages",
-        r.positions ? plural(r.positions.length, "position") : "no positions",
+        r.positions || r.positionsRegular
+            ? [r.positions && plural(r.positions.length, "v2 position"), r.positionsRegular && plural(r.positionsRegular.length, "regular hub position")].filter(Boolean).join(" + ")
+            : "no positions",
     ].join(" · ");
 }
 
@@ -2274,7 +2297,7 @@ const IMPORT_ACTIONS = {
     impApply: () => {
         const { doc, st } = importResult();
         S.doc = normalize(doc);
-        S.posText = null; S.posErr = "";
+        S.posText = {}; S.posErr = {};
         closeModal();
         S.tab = "accounts";
         renderSettings();
@@ -2290,7 +2313,7 @@ const IMPORT_ACTIONS = {
         if (r.kind === "wrong") return lock("The password was changed. Enter the new one.");
         if (r.kind !== "ok") { el.disabled = false; return alert("Couldn't open it: " + failText(r)); }
         S.doc = normalize(r.body.doc);
-        S.posText = null; S.posErr = ""; S.sel.clear();
+        S.posText = {}; S.posErr = {}; S.sel.clear();
         closeModal();
         renderSettings();
         say("info", `Viewing version ${v} (${esc(exact(r.body.savedAt))}). <b>Save</b> restores it, <b>Discard</b> goes back.`);
