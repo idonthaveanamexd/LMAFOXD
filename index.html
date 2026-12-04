@@ -1075,13 +1075,12 @@ if (!/^https?:\/\//.test(API)) {
 // every running script.lua picks up a saved version within 5 minutes.
 
 // Without these the script has nothing to say at that point of a trade, so Default must fill them.
-const REQUIRED_CATS = ["trade_open", "good", "value_question", "built_replies", "traded_replies", "inv_access_denied",
+const REQUIRED_CATS = ["good", "value_question", "built_replies", "traded_replies", "inv_access_denied",
     "no_match_found", "portal_replies", "bot_denial_replies", "other_house_replies", "there_replies"];
 // Left empty, the script falls back to lines of its own.
-const OPTIONAL_CATS = ["greetings", "real_check", "cant_add", "cant_afford", "compliment_reply", "offer_empty",
+const OPTIONAL_CATS = ["real_check", "cant_add", "cant_afford", "compliment_reply", "offer_empty",
     "offer_question", "under_offer_close", "under_offer_low", "values_source"];
 const CAT_INFO = {
-    trade_open:          ["Trade opens", "Sent one after another when a trade opens. <code>%s</code> becomes the value from the advert, e.g. 15+. A first line of just \"heyyy\" gets swapped for a random greeting."],
     good:                ["Good offer", "Said when the offer is enough and it accepts."],
     value_question:      ["\"What are you looking for?\"", "<code>%s</code> becomes e.g. \"15+ elve value\"."],
     built_replies:       ["\"Did you build it?\"", ""],
@@ -1092,7 +1091,6 @@ const CAT_INFO = {
     bot_denial_replies:  ["\"Are you a bot?\"", ""],
     other_house_replies: ["Asks for another house", ""],
     there_replies:       ["\"Hello? Are you there?\"", ""],
-    greetings:           ["Greetings", "Swapped in for a bare \"heyyy\" at the start of Trade opens."],
     real_check:          ["\"Are you real?\"", ""],
     cant_add:            ["\"Can you add?\"", "When they ask it to add something on its side."],
     cant_afford:         ["\"I don't have more\"", "Said before it declines an offer that stays under."],
@@ -1103,11 +1101,13 @@ const CAT_INFO = {
     under_offer_low:     ["Offer far under", ""],
     values_source:       ["\"Do you use elve?\"", ""],
 };
-const DEFAULT_KEYS = ["suggestion_range_offset", "trade_message_delay", "dont_trade_for_more_than"];
-const SHOWN_KEYS = ["suggestion_range_offset", "trade_message_delay", "dont_trade_for_more_than"];
+const DEFAULT_KEYS = ["suggestion_range_offset", "dont_trade_for_more_than"];
+const SHOWN_KEYS = ["suggestion_range_offset", "dont_trade_for_more_than"];
+// No longer used: nothing is said when a trade opens. Dropped from old documents on load.
+const RETIRED_CATS = ["trade_open", "greetings"];
+const RETIRED_KEYS = ["trade_message_delay"];
 const DEFAULT_INFO = {
     suggestion_range_offset:  ["Suggestion range", "When it suggests a pet from their inventory, it looks for one worth between the price and the price plus this."],
-    trade_message_delay:      ["Message delay (s)", "Seconds between the lines of Trade opens."],
     dont_trade_for_more_than: ["Negotiation limit (s)", "Seconds a trade may sit below the price before the bot cancels it. Paused in the confirm stage and while they pick from inventory. Once their offer reaches the price this timer is gone, and they get 60s to accept or the trade is cancelled. Minimum 30."],
 };
 const WEBHOOKS = [
@@ -1133,7 +1133,7 @@ const plural = (n, w) => `${n} ${n === 1 ? w : /[^aeiou]y$/.test(w) ? w.slice(0,
 const toLines = text => text.split("\n").map(s => s.trim()).filter(Boolean);
 const blankWebhooks = () => Object.fromEntries(WEBHOOKS.map(([k]) => [k, ""]));
 const blankDoc = () => ({
-    defaults: { suggestion_range_offset: 3, trade_message_delay: 3, dont_trade_for_more_than: 120 },
+    defaults: { suggestion_range_offset: 3, dont_trade_for_more_than: 120 },
     message_sets: { Default: {} }, house_adverts: {}, saved_positions: [], groups: {},
 });
 
@@ -1143,11 +1143,14 @@ function normalize(doc) {
     for (const k of Object.keys(blank)) if (doc[k] === undefined || doc[k] === null) doc[k] = blank[k];
     for (const k of DEFAULT_KEYS) if (doc.defaults[k] === undefined) doc.defaults[k] = blank.defaults[k];
     if (!doc.message_sets.Default) doc.message_sets = { Default: {}, ...doc.message_sets };
+    for (const k of RETIRED_KEYS) delete doc.defaults[k];
+    for (const set of Object.values(doc.message_sets)) for (const c of RETIRED_CATS) delete set[c];
     for (const grp of Object.values(doc.groups)) {
         grp.webhooks = { ...blankWebhooks(), ...(grp.webhooks || {}) };
         grp.accounts = grp.accounts || {};
         for (const a of Object.values(grp.accounts)) {
             a.overrides = a.overrides || {};
+            for (const k of RETIRED_KEYS) delete a.overrides[k];
             a.message_set = a.message_set || "Default";
             if (a.house === undefined) a.house = "";
         }
@@ -2081,7 +2084,10 @@ const textList = v => pairsOf(v).map(([, x]) =>
     typeof x === "string" ? x : isObj(x) ? String(x.text ?? x.message ?? x["1"] ?? "") : "").map(s => s.trim()).filter(Boolean);
 function msgTable(m) {
     const out = {};
-    for (const [cat, list] of pairsOf(m)) { const l = textList(list); if (l.length) out[cat] = l; }
+    for (const [cat, list] of pairsOf(m)) {
+        if (RETIRED_CATS.includes(cat)) continue;
+        const l = textList(list); if (l.length) out[cat] = l;
+    }
     return out;
 }
 
