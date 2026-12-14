@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
+<script>
+try { document.documentElement.dataset.mode=localStorage.getItem('prism.mode')==='light'?'light':'dark'; }
+catch { document.documentElement.dataset.mode='dark'; }
+</script>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<title>House Trading Dashboard</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2040%2040%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M3%2029l17-10%2017%2010-17%2010z%22%20fill%3D%22%232748de%22%2F%3E%3Cpath%20d%3D%22M3%2021l17-10%2017%2010-17%2010z%22%20fill%3D%22%234579ff%22%2F%3E%3Cpath%20d%3D%22M3%2013%2020%203l17%2010-17%2010z%22%20fill%3D%22%2379bdff%22%2F%3E%3Cpath%20d%3D%22M13%2013%2020%209l7%204-7%204z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E">
+<title>House Trading · Prism</title>
 <style>
 :root {
     color-scheme: dark;
@@ -383,34 +385,15 @@ details summary { cursor: pointer; color: #7cc8fa; font-size: 14px; margin-top: 
 .iv-h { margin: 14px 0 0; font-size: 14.5px; font-weight: 600; }
 .iv-acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .s-msg .iv-acts .btn { margin: 0; }
-.iv-bar { margin-top: 12px; }
-.iv-bar .search { min-height: 38px; }
-.iv-sort { width: auto; flex: none; height: 38px; }
-.iv-tbl td { vertical-align: middle; }
-.iv-pic { width: 46px; }
-.iv-thumb { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; background: var(--tile); object-fit: contain; padding: 3px; }
-.iv-thumb.neon { background: var(--tile-neon); }
-.iv-thumb.mega { background: var(--tile-mega); }
 .iv-nm { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .iv-var { display: inline-flex; align-items: center; gap: 2px; }
 .iv-var .b { width: 20px; height: 20px; font-size: 11px; }
 .iv-var span { margin-left: 4px; font-size: 12.5px; color: var(--muted); }
-.iv-cap { text-transform: capitalize; color: var(--soft); }
-.iv-price { font-weight: 600; color: var(--money); }
 .iv-dim { color: var(--muted); }
 .iv-mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13px; }
 .iv-file { max-width: 220px; overflow-wrap: anywhere; }
 .s-tbl.iv-small { min-width: 480px; }
 .s-tbl small { color: var(--muted); font-size: 12px; }
-.iv-foot { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
-.iv-foot:empty { display: none; }
-.iv-more {
-    margin-top: 14px; border: 1px solid var(--line); background: var(--raised); border-radius: 10px;
-    padding: 7px 14px; font-size: 13.5px; cursor: pointer; color: var(--ink); font-weight: 600;
-}
-.iv-more:hover { border-color: #3a4a60; }
-.iv-foot span { margin-top: 14px; }
-
 /* ── restocking ───────────────────────────────────────── */
 .rs-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .rs-head .groups { margin-left: auto; }
@@ -425,17 +408,6 @@ details summary { cursor: pointer; color: #7cc8fa; font-size: 14px; margin-top: 
 .rs-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
 .rs-tags span { font-size: 11.5px; padding: 0 7px; line-height: 18px; border-radius: 5px; background: #1f1f1f; color: var(--soft); }
 .rs-none { margin-top: 12px; padding: 18px; text-align: center; font-size: 14px; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; }
-.rs-fail { margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: rgba(239,68,68,.05); border: 1px solid rgba(239,68,68,.25); }
-.rs-fail-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.rs-fail-top .rs-time { margin-left: auto; }
-.rs-fail pre {
-    margin: 10px 0 0; padding: 10px 12px; border-radius: 8px; background: #0b0b0b; border: 1px solid #2a1414;
-    color: #ff9b9b; font-size: 12.5px; line-height: 1.5; white-space: pre-wrap; word-break: break-word;
-    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-}
-.rs-fail-meta { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; font-size: 12.5px; color: var(--muted); }
-.rs-fail-meta b { color: var(--ink); font-weight: 600; }
-.rs-stage { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 6px; background: rgba(239,68,68,.12); color: var(--red); border: 1px solid rgba(239,68,68,.3); }
 .rs-head > .btn { margin-left: auto; }
 /* receiver list: one card per receiver, sender | receiver, the setup boxes under it */
 .rs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 18px 16px; margin-top: 14px; }
@@ -550,51 +522,866 @@ details summary { cursor: pointer; color: #7cc8fa; font-size: 14px; margin-top: 
     .acct-stats { margin-left: 0; width: 100%; justify-content: flex-start; }
     .acct-stats div { text-align: left; }
 }
+/* Shared interface tokens */
+:root{--accent:#a391ff;--action:#7656ef;--jade:#42d7ac;--gold:#ffb85a;--rose:#f67ea9;--sky:#65baff;--bg:#0e0e13;--side:#101015;--card:#18181f;--line:#2c2c37;--raised:#22222d;--ink:#f6f5fc;--soft:#b6b5c5;--muted:#9897ab;--green:var(--jade);--money:var(--jade);--radius:16px;--gap:18px;--pad:22px;--shadow:0 3px 6px #0000000a;--tile:var(--raised)}
+:root:has(.Summit){--accent:#55e1bc;--action:#12836d;--jade:#60afff;--gold:#c7e77a;--rose:#ffa478;--bg:#091316;--side:#0e1c20;--card:#102125;--line:#20373b;--raised:#193035;--ink:#f2fffc;--soft:#b1c9ca;--muted:#86a8ac;--green:var(--accent);--money:var(--accent);--radius:13px}
+:root:has(.Prism){color-scheme:light;--accent:#3867ed;--action:#315cf5;--jade:#049f87;--gold:#ea901e;--rose:#9462ef;--sky:#df608f;--bg:#eef4ff;--side:#ffffffb8;--card:#ffffffed;--line:#dce5f6;--raised:#edf3ff;--ink:#152347;--soft:#4d6084;--muted:#63769a;--green:#03836f;--money:#03836f;--red:#cf3a55;--amber:#ac6600;--tile-neon:#d9f9e7;--tile-mega:#eee3ff;--radius:21px;--shadow:0 6px 24px #4172c910,0 1px 2px #1642940a}
+body{--tint:color-mix(in srgb,var(--accent) 13%,transparent);font:14px/1.45 Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,a,input,select{transition:background-color .2s,border-color .2s,box-shadow .2s,transform .2s,color .2s}
+button:not(:disabled),select:not(:disabled){cursor:pointer}
+button:active:not(:disabled){transform:scale(.97)}
+button:disabled{opacity:.52}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+svg{flex-shrink:0;vertical-align:middle}
+h1{font-size:28px;letter-spacing:-.9px;line-height:1.25}
+.page{background:none}
+.page-in{max-width:1460px;padding:34px clamp(22px,3vw,54px) 55px}
+.page-head{align-items:center;margin-bottom:26px;gap:18px}
+#today{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px;margin-top:6px}
+.side{padding:27px 16px 21px;width:224px;border-color:var(--line);overflow:auto;z-index:6}
+.brand{padding:0 7px;gap:9px;line-height:1.2}
+.brand small{display:block;color:var(--accent);font-size:10px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;margin-top:4px}
+.brand b{font-size:16px;white-space:nowrap;letter-spacing:-.4px}
+.nav{padding:0;border:0;gap:5px;margin-bottom:22px}
+.nav small{color:var(--muted);font-size:10.5px;letter-spacing:1.3px;font-weight:600;text-transform:uppercase;margin:36px 14px 9px}
+.nav button,.lock{font-size:14px;height:44px;font-weight:500;gap:13px;flex-shrink:0}
+.nav button:hover,.lock:hover{background:var(--raised)}
+.nav button.on{background:var(--tint);color:var(--accent);font-weight:600}
+.nav svg,.lock svg{stroke-width:1.75}
+.conn{margin:auto 0 0;padding:16px 13px;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+.conn strong{font-size:13px}
+.conn .sub{font-size:11.5px;color:var(--muted);margin:5px 0 0}
+.conn.bad{border-radius:10px}
+.lock{margin-top:0}
+.actions,.find,.pick,#export,.filters,.seg,.cap,.pager,.axis,.linkto,.accountLink,.badge,.legend>div,.hero button{display:flex;align-items:center}
+.actions,.filters{gap:10px;flex-wrap:wrap}
+.find,.pick,#export,.filters select{background:var(--card);border:1px solid var(--line);padding:0 13px;gap:9px;height:39px;border-radius:10px;color:var(--soft);font-size:13px;font-weight:500;box-shadow:var(--shadow)}
+.find{color:var(--muted)}
+.find input{width:clamp(170px,14vw,235px);font-size:13px;outline:none;border:none;background:none;color:var(--ink);font-weight:400;padding:0}
+.find input::placeholder{color:var(--muted)}
+kbd{font:12px system-ui;border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.pick{max-width:185px;padding-right:10px}
+.pick select{outline:0;background:transparent;border:0;max-width:130px}
+option{background:var(--card);color:var(--ink)}
+.find:focus-within,.pick:focus-within,.search:focus-within,.gate .field:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
+#export{color:white;background:var(--action);border-color:transparent;font-weight:600}
+#export:hover,.hero button:hover,.gate #go:hover{filter:brightness(1.09);transform:translateY(-1px)}
+.metrics,#numbers,.panels{display:grid;gap:var(--gap);grid-template-columns:minmax(0,1fr)}
+#numbers{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pane,.kpi,.hero,.card,.stat,.acct{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+.kpi{padding:19px 20px 0;overflow:hidden;position:relative;min-height:145px;transition:transform .23s, border-color .23s}
+.kpi:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--tone) 50%,var(--line))}
+.kpi>div:first-child{display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse;color:var(--soft);font-weight:500;font-size:13px;gap:5px}
+.kpi i,.accountLink i{width:34px;height:34px;color:var(--tone);background:color-mix(in srgb,var(--tone) 13%,transparent);display:grid;place-items:center;border-radius:10px;font-style:normal;flex:none}
+.kpi strong,.hero strong{display:block;font-size:clamp(22px,2.1vw,32px);font-weight:650;letter-spacing:-.9px;line-height:1.3;margin:5px 0 0;overflow-wrap:anywhere}
+.kpi small{font-size:.67em;color:var(--muted);font-weight:500;letter-spacing:-.4px}
+.trace{position:absolute;inset:auto -1px 0;height:40px;color:var(--tone)}
+.spark{display:block;width:100%;height:100%}
+.coverage{height:6px;background:var(--raised);border-radius:9px;overflow:hidden;margin:22px 0 19px}
+.coverage b{display:block;height:100%;background:var(--tone);border-radius:inherit}
+.panels{margin-top:var(--gap);grid-template-columns:minmax(0,1.88fr) minmax(295px,1fr)}
+.pane{padding:var(--pad);overflow:hidden}
+.cap{justify-content:space-between;gap:10px;flex-wrap:wrap;min-height:33px;color:var(--muted)}
+.pane h2{color:var(--ink);font-size:17px;font-weight:600;letter-spacing:-.4px;margin:0}
+.seg{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:3px;gap:2px}
+.seg button,.linkto,.accountLink,.pager button,.blank button{border:0;background:none;padding:0;font:inherit}
+.seg button{color:var(--muted);font-size:12px;padding:5px 11px;font-weight:500;border-radius:6px}
+.seg button:hover,.linkto:hover,.accountLink:hover{color:var(--ink)}
+.seg [aria-pressed=true]{color:var(--ink);background:var(--raised);box-shadow:0 1px 4px #0002}
+.plot{margin:37px 14px 0 52px;height:200px;position:relative;color:var(--muted);font-size:11px}
+.rule{position:absolute;width:100%;height:0;border-top:1px dashed var(--line)}
+.rule span{position:absolute;right:calc(100% + 13px);white-space:nowrap;transform:translateY(-55%)}
+.plotShape{position:absolute;height:100%;width:100%;overflow:visible}
+.inkLine{stroke-dasharray:1;animation:draw .85s ease-out}
+.barUp{transform-origin:bottom;animation:up .65s ease-out}
+.code,.point{position:absolute;transform:translate(-50%,-50%)}
+.code{top:calc(100% + 21px)}
+.point,.point:not(:disabled):active{transform:translate(-50%,-50%);border:0;background:none;width:24px;height:26px;display:grid;place-items:center;padding:0}
+.point::after{content:"";width:6px;height:6px;border-radius:50%;box-shadow:0 0 0 2px var(--card);background:var(--accent);transition:box-shadow .2s}
+.point.barDot::after{opacity:0}
+.point.picked::after{opacity:1;box-shadow:0 0 0 2px var(--card),0 0 0 7px var(--tint)}
+.hint{position:absolute;pointer-events:none;transform:translateX(-50%);color:var(--soft);background:var(--raised);padding:8px 13px;border-radius:9px;border:1px solid var(--line);box-shadow:0 4px 20px #0002;overflow-wrap:anywhere;max-width:170px;z-index:1}
+.hint b{display:block;font-size:13px;color:var(--ink)}
+.axis{margin-top:40px;font-size:12px;color:var(--muted);justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pager{justify-content:flex-end;gap:9px;font-size:12px;color:var(--soft)}
+.pager button{height:25px;width:25px;border:1px solid var(--line);border-radius:7px;color:var(--ink)}
+.pager button:hover{background:var(--raised)}
+.mix,.compare{display:flex;flex-direction:column}
+#mix{display:flex;flex:1;align-items:center;justify-content:center;flex-direction:column;gap:20px;margin-top:16px}
+.wheel{width:143px;aspect-ratio:1;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--muted);font-size:12px}
+.wheel svg{position:absolute;inset:0;transform:rotate(-90deg);animation:spinIn .7s ease}
+.wheel strong{font-size:24px;font-weight:650;letter-spacing:-.6px;color:var(--ink)}
+.legend{display:grid;width:100%;gap:7px 18px;font-size:12px;color:var(--soft);grid-template-columns:1fr 1fr}
+.legend>div{gap:7px;text-transform:capitalize;min-width:0}
+.legend i{width:8px;height:8px;border-radius:50%;background:var(--tone);flex:none}
+.legend b{margin-left:auto;font-weight:600;color:var(--ink)}
+.legend span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.feed{grid-column:1/-1}
+.linkto,.blank button{font-size:13px;font-weight:500;color:var(--accent);gap:7px}
+.scroll{overflow:auto;margin:15px calc(-1 * var(--pad)) 0}
+.data{border-collapse:collapse;white-space:nowrap;width:100%;font-size:13px;text-align:left}
+.data th,.data td{padding:13px var(--pad);font-weight:400}
+.data th{padding-block:11px;font-size:12px;font-weight:500;background:color-mix(in srgb,var(--raised) 58%,transparent);color:var(--muted)}
+.data td{border-bottom:1px solid var(--line);color:var(--soft)}
+.data td:nth-last-child(2){color:var(--ink);font-weight:550}
+.data tr:last-child td{border:0;padding-bottom:0}
+.data :is(th,td):last-child{text-align:right}
+.accountLink{gap:11px;font-weight:600;text-align:left;color:var(--ink)}
+.accountLink:hover{color:var(--accent)}
+.accountLink i{font-weight:650;font-size:12px}
+.accountLink small{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.badge{--tone:var(--muted);gap:6px;width:fit-content;color:var(--tone);font-weight:500;padding:4px 9px;background:color-mix(in srgb,var(--tone) 10%,transparent);font-size:12px;border-radius:20px}
+.badge::before{content:"";width:6px;height:6px;background:currentColor;border-radius:50%}
+.badge.live{--tone:var(--green)}.badge.recent{--tone:var(--amber)}
+#actCount{color:var(--muted);font-size:14px;margin-left:6px}
+#log>.pager{margin-top:24px}
+.blank{padding:60px 5px;text-align:center;color:var(--muted)}
+.hero{position:relative;overflow:hidden}
+.hero .scene{position:absolute;right:0;height:100%;top:0;width:100%;pointer-events:none}
+#lead{position:relative;padding:25px;color:var(--soft);font-weight:500;max-width:75%}
+.hero button{font-size:12px;font-weight:600;margin-top:20px;gap:8px;background:#ffffff1a;border:1px solid #fff3;border-radius:9px;color:var(--ink);padding:7px 11px}
+.Summit .shell{flex-direction:column}
+.Summit .side{position:static;height:auto;width:100%;flex-direction:row;align-items:center;justify-content:center;gap:clamp(12px,2.2vw,40px);padding:0 3%;border:0;border-bottom:1px solid var(--line)}
+.Summit .nav{flex-direction:row;margin:0}
+.Summit .nav small{display:none}
+.Summit .nav button{font-size:13px;padding:0 12px;gap:8px;width:auto;border-radius:0;height:76px;border-bottom:2px solid transparent}
+.Summit .nav button.on{border-color:var(--accent);background:linear-gradient(transparent,var(--tint))}
+.Summit .lock{width:auto;padding:0 8px;gap:8px}
+.Summit .conn{margin:0;border:0;padding:0}
+.Summit .page-in{max-width:1390px}
+.Summit #export{background:var(--accent);color:var(--bg)}
+.Summit .metrics{grid-template-columns:1.25fr 1.65fr}
+.Summit .hero .scene{width:84%}
+.Summit .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#10292e 18%,#10292eb5 40%,transparent 80%)}
+.Summit #lead{z-index:1;color:#c1e3df}
+.Summit #lead strong{color:white;font-size:34px}
+.Summit #numbers,.Prism #numbers{grid-template-columns:repeat(3,minmax(0,1fr))}
+.Summit #numbers{gap:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.Summit .kpi{border:0;border-right:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;padding:23px}
+.Summit .kpi:last-child{border:0}
+.Summit .kpi>div:first-child,.Prism .kpi>div:first-child{justify-content:start;flex-direction:row;gap:11px}
+.Summit .kpi strong,.Prism .kpi strong{margin-top:14px}
+.Summit .trace,.Prism .trace{inset:auto 21px 18px;height:32px}
+.Summit .panels{grid-template-columns:1.55fr 1fr}
+.Summit .feed{grid-column:auto}
+.Summit .feed .data :is(th,td):nth-child(3),.Summit .feed .data :is(th,td):nth-child(4),.Summit .feed th,.Summit .feed .accountLink small{display:none}
+.Summit .feed .scroll{margin-top:7px}
+.Summit .feed td{padding-block:11px}
+.Summit .compare #chart{margin-top:auto;margin-bottom:auto}
+.Summit .mix{grid-column:1/-1}
+.Summit .wheel{display:none}
+.Summit .legend{display:flex;flex-wrap:wrap;gap:28px}
+.Summit .legend>div{flex:1 1 122px;padding-bottom:13px;background:linear-gradient(90deg,var(--tone) var(--pct),var(--raised) var(--pct)) no-repeat bottom/100% 5px}
+.Prism{background:radial-gradient(ellipse at 70% 0%,#dceaff,transparent 58%),var(--bg)}
+.Prism .side{width:127px;align-items:center;padding:25px 10px 15px}
+.Prism .brand{justify-content:center}
+.Prism .side .brand svg{height:44px;width:44px}
+.Prism .side .brand div,.Prism .nav small,.Prism .conn:not(.bad) .sub{display:none}
+.Prism .nav{margin:30px 0;width:100%;gap:6px;align-items:center}
+.Prism .nav button,.Prism .lock{flex-direction:column;height:67px;justify-content:center;gap:6px;border-radius:14px;font-size:12px}
+.Prism .nav svg,.Prism .lock svg{width:21px;height:21px}
+.Prism .nav .on,.Prism #export,.Prism .hero button{background:linear-gradient(125deg,#578aff,#264de4);color:white;box-shadow:0 6px 14px #325aff30,inset 0 1px #ffffff42}
+.Prism .conn{padding:12px 0}
+.Prism .conn strong{font-size:12px}
+.Prism .metrics{grid-template-columns:1.1fr 1.67fr}
+.Prism .hero{background:linear-gradient(115deg,#fff,#e4edff 50%,#b4d5ff);border-color:white}
+.Prism .hero .scene{width:60%;right:-6%}
+.Prism #lead strong{color:#193473;font-size:32px}
+.Prism .hero button{border:0;padding:9px 13px}
+.Prism .kpi{background:linear-gradient(165deg,#fff 40%,color-mix(in srgb,var(--tone) 10%,white));border-color:#fff}
+.Prism .panels{grid-template-columns:minmax(300px,1fr) minmax(0,1.85fr)}
+.Prism .seg [aria-pressed=true]{background:white;color:var(--accent)}
+.Prism .mix .wheel{width:153px}
+.Prism :is(.group,.s-link:hover,.house,.s-msg,.iv-mono,.rs-st,.s-pill){color:var(--soft)}
+.Prism :is(.in,.s-drop,.s-msg,.s-sets button,.rs-ctl,.rs-grid .rs-card,.s-tbl th,.s-tag,.s-bulk,.modal .dialog){border-color:var(--line)}
+.Prism :is(.s-drop,.in,.s-sets button.on,.s-tbl th,.s-pill,.rs-ctl){background-color:var(--raised);color:var(--ink)}
+.Prism .s-tbl td{border-color:var(--line)}
+.Prism .badge.live{--tone:#007b66}
+.Prism .badge.recent{--tone:#996113}
+.Prism .s-bulk{box-shadow:var(--shadow)}
+/* Existing editors and stock views */
+.stat,.search,.groups,.btn,.in,.acct,.card{border-color:var(--line)}
+.groups button.on,.btn.primary{background:var(--action);color:white;border-color:var(--action)}
+.groups button .n{background:var(--raised);color:var(--soft)}
+.groups button.on .n{background:#ffffff30;color:white}
+.stats{grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:12px}
+.stat{padding:18px}
+.stat .bar{background:var(--raised)}
+.card,.acct{padding:var(--pad)}
+.acct .who h2{overflow-wrap:anywhere}
+.meta{flex-wrap:wrap}
+.tile{transition:transform .25s}
+.item:hover .tile{transform:translateY(-3px)}
+.demo :is([data-rm],.savebar,#rsHAdd,[data-rs-hrm],[data-rs-hdl],.rs-save,[data-rs-rm],#itemsView>.card:has(#ivDrop),#itemsView>.card:has(#ivHist),#rsHousesPage>.card:has(#rsHText)){display:none!important}
+.demo :is(#setView,#rsView,#itemsView)::before{content:'Offline preview · Changes are temporary';display:block;color:var(--muted);font-size:13px;margin-bottom:8px}
+/* Sign in */
+.gate{min-height:100svh;background:radial-gradient(ellipse at 38% 30%,var(--tint),transparent 66%),var(--bg);padding:24px}
+.entry{width:min(920px,100%);display:grid;grid-template-columns:1.04fr 1fr;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:var(--card);box-shadow:0 35px 100px #0002;animation:arrive .65s ease}
+.illustration{position:relative;overflow:hidden;min-height:460px;background:linear-gradient(160deg,#dff4ff,#b9ccff)}
+.illustration .scene{position:absolute;width:100%;height:100%;inset:0;animation:arrive .8s ease-out}
+.illustration .brand{position:absolute;top:30px;left:25px}
+.illustration .brand b{font-size:18px}
+.Orbit .illustration .brand small{color:#cbbfff}
+.Prism .illustration .scene{animation:bob 6s ease-in-out infinite;width:112%;left:-6%}
+.gate form{max-width:none;padding:64px 48px;box-shadow:none;background:none;border:0;text-align:left;align-items:stretch;justify-content:center}
+.gate h1{margin:0 0 7px;font-size:30px}
+.gate p{color:var(--muted);margin:0 0 36px}
+.gate label{font-size:13px;font-weight:600;margin-bottom:9px}
+.gate .field{min-height:50px;border-radius:11px;background:var(--bg);color:var(--muted)}
+.gate input{font-size:15px;letter-spacing:0;color:var(--ink);min-width:0}
+.gate #reveal{margin:0;color:var(--muted);height:32px;width:28px;background:none;padding:0}
+.gate #reveal:hover,.gate #reveal[aria-pressed=true]{color:var(--accent)}
+.gate #go{margin-top:19px;color:white;height:48px;border-radius:11px;font-size:15px;background:var(--action);box-shadow:0 4px 18px var(--tint)}
+.Summit .gate #go{background:var(--accent);color:var(--bg)}
+.gate .msg{min-height:15px;font-size:13px;margin:9px 0}
+.demoLink{display:flex;align-items:center;justify-content:center;gap:7px;color:var(--accent);text-decoration:none;font-weight:550;font-size:13.5px}
+.demoLink:hover{color:var(--ink)}
+.demoLink svg{transition:transform .2s}
+.demoLink:hover svg{transform:translateX(4px)}
+@keyframes arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes up{from{transform:scaleY(.08)}to{transform:scaleY(1)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes spinIn{from{transform:rotate(-140deg);opacity:0}to{transform:rotate(-90deg);opacity:1}}
+@media(max-width:1300px){
+ :root{--pad:18px;--gap:15px}
+ .Summit .side{gap:15px;padding-inline:12px}
+ .Summit .nav button{padding-inline:7px}
+ .Summit .kpi,.Prism .kpi{padding:18px 15px}
+ .Summit .feed td{padding-inline:13px}
+ .Prism .hero .scene{width:53%;right:-5%}
+ .Prism #lead,.Summit #lead{padding:22px}
+ .Prism #lead strong,.Summit #lead strong{font-size:28px}
+ .Orbit .side{width:202px;padding-inline:12px}
+ .Orbit .kpi{padding-inline:16px}
+ .Orbit .page-in{padding-inline:25px}
+ .legend{column-gap:13px}
+ .legend>div{gap:5px}
+}
+@media(min-width:901px) and (max-width:1160px){
+ .Orbit .page-head,.Prism .page-head{align-items:flex-start}
+ .Orbit .actions,.Prism .actions{width:100%}
+ .Orbit .find,.Prism .find{flex:1}
+ .Orbit .find input,.Prism .find input{flex:1;width:auto}
+ .Orbit .panels,.Prism .panels{grid-template-columns:minmax(0,1.5fr) minmax(243px,1fr)}
+ .Prism .mix{order:1}.Prism .feed{order:2}
+ .Orbit .legend,.Prism .legend{grid-template-columns:1fr}
+ .Orbit .wheel,.Prism .mix .wheel{width:120px}
+ .Orbit .kpi>div:first-child,.Prism .kpi>div:first-child{font-size:12px}
+ .Orbit .kpi{padding-inline:12px}
+ .Orbit .kpi i,.Prism .kpi i{width:28px;height:28px}
+ .Prism .kpi>div:first-child{gap:6px}
+ .Summit .nav svg,.Summit .lock span{display:none}
+ .Summit .side{gap:10px}
+ .Summit .nav button{padding-inline:6px}
+ .Summit .panels{grid-template-columns:minmax(0,1.3fr) minmax(342px,1fr)}
+ .Summit .feed td{padding-inline:9px;font-size:12px}
+ .Prism .metrics{grid-template-columns:1fr 1.65fr}
+ .Prism #lead strong{font-size:24px}
+}
+@media(max-width:900px){
+ .shell .side,.Summit .shell .side,.Prism .shell .side{width:100%;height:auto;position:static;overflow:visible;padding:13px 18px 0;gap:10px 18px;flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+ .side .brand{padding:0;gap:7px}
+ .Prism .side .brand div{display:block}
+ .side .brand svg,.Prism .side .brand svg{width:32px;height:32px}
+ .side .brand small{font-size:9px}
+ .side .brand b{font-size:15px}
+ .shell .side .nav{order:4;display:flex;flex-direction:row;flex:0 0 100%;max-width:100%;overflow-x:auto;margin:0;padding:0 0 9px;gap:5px;scrollbar-width:thin}
+ .shell .side .nav small{display:none}
+ .shell .side .nav button,.shell .side .lock{width:auto;height:38px;flex-direction:row;gap:7px;padding:0 12px;border-radius:9px;white-space:nowrap;font-size:13px}
+ .shell .side .nav button.on{box-shadow:none;border:0;background:var(--tint);color:var(--accent)}
+ .shell .side .conn{margin:0 0 0 auto;padding:0;border:0}
+ .shell .side .conn strong{font-size:12px}
+ .shell .side .conn:not(.bad) .sub{display:none}
+ .shell .side .conn.bad{order:3;flex:1 0 100%;padding:5px}
+ .shell .side .lock{margin:0;padding-inline:0}
+ .shell .side button svg{width:16px;height:16px}
+ .page-head{margin-bottom:20px;gap:16px}
+ .actions{flex:1 0 100%}
+ .actions .find,.actions .find input{flex:1;min-width:0}
+ .shell .page-in{padding:23px 18px 45px}
+ .shell .panels{grid-template-columns:minmax(0,1fr)}
+ .shell .metrics{grid-template-columns:minmax(0,1fr)}
+ .Prism .mix{grid-row:2}
+ #mix{flex-direction:row;gap:24px;padding-bottom:8px}
+ .legend{max-width:400px}
+ .Summit .legend{max-width:none}
+ .hero .scene{max-width:420px}
+ .Summit .hero:after{background:linear-gradient(90deg,var(--card) max(25%,100% - 421px),transparent)}
+ .Summit .kpi,.Prism .kpi{min-height:155px}
+ .Prism .hero .scene{right:0}
+ .Orbit .kpi>div:first-child{font-size:12px}
+ .Orbit .kpi{padding-inline:12px}
+ .Orbit .kpi i{width:26px;height:26px;border-radius:8px}
+ .Orbit .kpi i svg{width:16px}
+ .gate form{padding:40px 30px}
+ .illustration{min-height:400px}
+}
+@media(max-width:700px){
+ .entry{width:min(430px,100%);display:flex;flex-direction:column;border-radius:20px}
+ .illustration{min-height:175px}
+ .illustration .brand{left:15px;top:14px;padding:0}
+ .illustration .brand b{font-size:14px}
+ .illustration .brand small{font-size:9px}
+ .illustration .brand svg{width:30px}
+ .illustration .scene,.Prism .illustration .scene{left:auto;width:85%;right:-11%;height:111%}
+ .illustration{background:#121226}
+ .Orbit .illustration:after,.Summit .illustration:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#121226 27%,transparent 65%)}
+ .Summit .illustration{background:#0b202e}
+ .Summit .illustration:after{background:linear-gradient(90deg,#0b202e 27%,transparent 65%)}
+ .illustration .brand{z-index:1}
+ .Prism .illustration{background:linear-gradient(150deg,#edfaff,#b5ccff)}
+ .Prism .illustration .scene{height:94%;top:6%;right:-15%}
+ .gate{padding:14px}
+ .gate form{padding:28px 25px}
+ .gate h1{font-size:25px}
+ .gate p{margin-bottom:24px}
+ .gate input{font-size:16px}
+}
+@media(max-width:680px){
+ :root{--pad:15px;--gap:12px}
+ .shell .page-in{padding:20px 13px 40px}
+ .shell .side,.Prism .shell .side,.Summit .shell .side{padding:12px 13px 0;gap:10px}
+ .side .lock span{display:none}
+ .shell .side .lock{width:32px;justify-content:center}
+ .shell .side .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;overflow:visible}
+ .shell .side .nav button{font-size:12px;height:35px;gap:6px;justify-content:center;padding:0 3px}
+ .shell .side .nav svg{width:15px;height:15px}
+ h1{font-size:24px}
+ #today{font-size:12px}
+ .actions{gap:7px}
+ .actions .find{flex:1 0 100%}
+ .actions .pick{max-width:none;flex:1}
+ .pick select{width:100%;max-width:none}
+ .find input{font-size:16px}
+ .find input::placeholder{font-size:13px}
+ kbd{display:none}
+ #numbers,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kpi{min-height:122px;padding:13px}
+ .trace{height:33px}
+ .kpi strong{font-size:clamp(18px,5vw,24px);margin-top:6px}
+ .Summit .kpi,.Prism .kpi{padding:12px 9px;min-height:126px}
+ .Summit .kpi i,.Prism .kpi i{display:none}
+ .Summit .kpi>div:first-child,.Prism .kpi>div:first-child{font-size:11.5px;line-height:1.18;min-height:27px}
+ .Summit .trace,.Prism .trace{inset:auto 10px 10px;height:26px}
+ .Prism .kpi strong,.Summit .kpi strong{margin-top:8px}
+ .Prism #lead,.Summit #lead{padding:18px}
+ .Prism #lead strong,.Summit #lead strong{font-size:25px}
+ .Prism .hero .scene{right:-6%;width:57%}
+ .Summit .hero .scene{width:79%}
+ .Summit .hero:after{background:linear-gradient(90deg,var(--card) 22%,transparent 90%)}
+ .pane h2{font-size:16px}
+ .cap{gap:11px}
+ .seg button{padding:5px 10px}
+ .plot{height:168px;margin:26px 10px 0 40px;font-size:10px}
+ .rule span{right:calc(100% + 7px)}
+ .axis{font-size:11px}
+ #mix{gap:19px}
+ .wheel,.Prism .mix .wheel{width:42%;max-width:148px;flex:none}
+ .wheel strong{font-size:21px}
+ .legend{grid-template-columns:1fr;font-size:12px;gap:10px}
+ .legend>div{gap:7px}
+ .Summit .legend{gap:18px}
+ .data td,.data th{padding-inline:11px}
+ .feed .data :is(td,th):nth-child(3),.feed .data :is(td,th):nth-child(4),.feed .badge,.feed .data :is(td,th):nth-child(2){display:none}
+ .data{font-size:12.5px}
+ .data .accountLink{white-space:normal;overflow-wrap:anywhere;gap:7px}
+ .accountLink i{width:29px;height:29px}
+ .filters{gap:6px;width:100%}
+ .filters select{padding-inline:6px;flex:1;min-width:0;font-size:12px}
+ .acct-stats{gap:12px;flex-wrap:wrap}
+ .acct-stats div{padding:0}
+ .acct .who h2{font-size:16px}
+ .acct .avatar{width:46px;height:46px}
+ .stat{padding:12px;min-width:0}
+ .stat b{font-size:19px;overflow-wrap:anywhere}
+ .stat span{font-size:10px}
+ .rs-hgrid,.rs-grid{grid-template-columns:1fr}
+ .s-row,.s-add,.s-ov,.s-bulk,.s-field{min-width:0;flex-wrap:wrap}
+ .s-cols>*{min-width:0}
+ .groups,.search,.in,.s-add input,.s-field input,.btn,.rs-hta{min-width:0;max-width:100%}
+ .groups button{padding-inline:9px;font-size:12px}
+ .iv-drop,.s-drop,.rs-hta,.s-hint{overflow-wrap:anywhere}
+ .savebar{gap:5px}
+ .savebar .btn{font-size:13px;padding:0 9px}
+ .s-state{flex-basis:100%}
+}
+@media(max-width:380px){
+ .shell .side .nav button{font-size:11.5px;gap:4px}
+ .shell .side .nav button svg{width:13px}
+ .Orbit .kpi i{display:none}
+ .Orbit .kpi>div:first-child{justify-content:start}
+ .Prism #lead strong{font-size:22px}
+ .legend>div{font-size:11px}
+ .page-head{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}.Prism .hero .scene{right:-1%;width:54%}
+.Summit .hero .scene{width:75%}
+.Prism .tile,.Prism .s-cat[open]{border-color:var(--line)}
+.Prism .rs-tags span,.Prism .rs-prog{background:var(--raised)}
+.Prism .rs-side.s>span,.Prism .rs-side.r>span,.Prism .rs-st.queue{color:var(--accent)}
+.Prism .rs-st.full{color:var(--green)}
+.Prism .s-setbtn.on,.Prism .rs-save:not(:disabled){background:var(--action);color:white;border-color:transparent}
+.Prism .s-setbtn.on span{color:white}
+.Prism .conn.bad{overflow-wrap:anywhere}
+.Prism .rs-ctl{background:none}
+.data td.out{color:var(--red)}
+.demo .rs-btns{display:none}
+@media(min-width:901px) and (max-width:1070px){.Summit .conn:not(.bad) .sub{display:none}.Summit .side{gap:7px}.Summit .nav{gap:2px}.Summit .side .lock{padding:0 3px}}
+@media(max-width:680px){.Prism .hero .scene{width:53%;right:-2%}.Summit .hero .scene{width:80%}}
+
+@media(max-width:700px){.Prism .illustration .scene{width:72%;right:-2%;height:90%;top:9%}}
+@media(min-width:701px){.Prism .illustration .scene{width:103%;left:-1.5%}}
+@media(min-width:901px){
+.Summit .side:has(.conn.bad){flex-wrap:wrap}
+.Summit .conn.bad{max-width:210px;padding:8px;overflow-wrap:anywhere}
+}
+.side .conn.bad,.data .accountLink span{overflow-wrap:anywhere}
+.kpi:has(.trace){padding-bottom:44px}
+.Summit .kpi:has(.trace),.Prism .kpi:has(.trace){padding-bottom:56px}
+@media(max-width:680px){.kpi:has(.trace){padding-bottom:34px}.Summit .kpi:has(.trace),.Prism .kpi:has(.trace){padding-bottom:42px}}
+.Summit .feed .accountLink span{max-width:155px;white-space:normal}
+#activityView .data td:nth-child(3){white-space:normal;overflow-wrap:anywhere;min-width:120px;max-width:260px}
+.gate .entry{min-width:0}
+.data .badge{white-space:nowrap}
+a.demoLink:focus-visible{border-radius:8px}
+.gate .illustration .brand svg,.nav svg{transition:transform .28s}
+.nav button:hover svg{transform:translateY(-1px) scale(1.09)}
+.illustration:hover .brand svg{transform:rotate(-9deg)}
+.Orbit .illustration .scene{animation:arrive .65s ease}
+#app:not([hidden]) .side{animation:arrive .35s ease}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
+
+/* Prism night and day */
+html[data-mode=dark]:root:has(.Prism){color-scheme:dark;--bg:#0b0f19;--card:#141b2b;--side:#101622;--raised:#1c263b;--ink:#f2f5ff;--soft:#bfcae3;--muted:#93a3c4;--line:#26324a;--tile:#1c273f;--tile-neon:#12372d;--tile-mega:#302144;--accent:#85adff;--jade:#45d7ba;--green:#47dcbc;--money:#47dcbc;--rose:#b593ff;--gold:#ffba65;--sky:#ff80b6;--amber:#ffc26d;--red:#ff879d;--shadow:0 6px 25px #0001}
+[data-mode=dark] .Prism{background:radial-gradient(ellipse at 63% 0%,#152344,transparent 58%),var(--bg)}
+[data-mode=dark] .Prism .hero,[data-mode=dark] .Prism .illustration{background:linear-gradient(115deg,#18294c,#203e79 65%,#3258a7);border-color:#365491}
+[data-mode=dark] .Prism #lead strong{color:var(--ink)}
+[data-mode=dark] .Prism .kpi{background:linear-gradient(160deg,var(--card) 44%,color-mix(in srgb,var(--tone) 10%,var(--card)));border-color:var(--line)}
+[data-mode=dark] .Prism .seg [aria-pressed=true]{background:var(--raised)}
+[data-mode=dark] .Prism .badge.live{--tone:var(--green)}
+[data-mode=dark] .Prism .badge.recent{--tone:var(--amber)}
+[data-mode=dark] .Prism .rs-num input{color:var(--ink)}
+[data-mode=dark] .Prism .nav button.on{box-shadow:0 5px 16px #2c54ea24}
+.Prism :is(.page,.side,.kpi,.pane,.pairSlot,.gate,.entry,.card){transition:background-color .28s,border-color .28s,color .25s,transform .25s}
+.modeToggle{display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:var(--raised);border:1px solid var(--line);color:var(--soft);border-radius:11px;padding:9px 13px;font-size:13px;font-weight:550;white-space:nowrap}
+.modeToggle i{display:flex}
+[data-mode=dark] .modeToggle i:nth-child(2),[data-mode=light] .modeToggle i:first-child{display:none}
+.side .modeToggle{margin:auto 0 16px;flex-direction:column;font-size:12px;width:100%;gap:5px}
+.Prism .side .conn{margin-top:0}
+.modeToggle:hover{border-color:var(--accent);color:var(--accent)}
+.gate>.modeToggle{position:absolute;top:20px;right:22px;width:auto;margin:0;height:39px;background:var(--card);border:1px solid var(--line);color:var(--soft);font-size:13px;z-index:3}
+.gate{position:relative;padding-block:75px}
+.Prism .side{scrollbar-width:thin}
+.Prism #rsView>.toolbar{background:transparent;position:static;padding:0 0 18px;justify-content:space-between}
+.Prism #rsPages{border:1px solid var(--line);padding:4px;box-shadow:var(--shadow)}
+.Prism #rsPages button{padding-inline:19px;height:33px}
+.Prism #rsSync{font-size:12px;color:var(--green);background:transparent}
+.Prism #rsSync.warn{color:var(--amber)}
+#rsSync::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:7px}
+.Prism #rsMain h2,.Prism #rsMain h3{margin:0;color:var(--ink);font-weight:600;letter-spacing:-.4px}
+.Prism #rsMain h2{font-size:18px;display:flex;align-items:center;gap:10px}
+.Prism #rsMain h3{font-size:15px}
+#poolN,#slotN,.slotTag{font-size:12px;letter-spacing:0;border-radius:20px;background:var(--tint);padding:4px 10px;color:var(--accent);font-weight:550}
+.poolFilters,.poolFoot,.pastRow,.slotHeader,.slotTop,.orderInfo,#rsStats,#addSlot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.poolFilters input{width:180px}
+.poolFilters .find{background:var(--bg);height:36px}
+#oldToggle,#cancelPick,.pastRow button{padding:7px 10px;border:0;background:transparent;color:var(--muted);font-size:13px;border-radius:9px;font-weight:500}
+#oldToggle[aria-pressed=true],#oldToggle:hover,#cancelPick{color:var(--accent);background:var(--tint)}
+#pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;padding:3px;max-height:215px;overflow:auto;scrollbar-width:thin;margin:16px -3px 11px;scroll-padding:4px}
+.person{padding:10px;display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:13px;min-width:0;text-align:left;color:var(--ink);position:relative}
+.Prism .person,.Prism .dropRole.filled{cursor:grab}
+.Prism [draggable=true]:active{cursor:grabbing}
+#rsMain img{pointer-events:none;-webkit-user-drag:none}
+.person>span,.person small,.dropRole b{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.person>span,.dropRole b{font-size:13px;font-weight:600;max-width:100%}
+.person small{display:block;color:var(--muted);font-size:11.5px;line-height:1.55;font-weight:450}
+.person i{font-style:normal;color:var(--muted);font-size:16px;margin-left:auto}
+.person.placed{background:var(--raised)}
+.person.placed small{color:var(--accent)}
+.person[aria-pressed=true],.person:hover,.dropRole:hover,.dropRole.choosing,.Prism .dropRole.overTarget{border-color:var(--accent);background:var(--tint);box-shadow:0 0 0 2px var(--tint)}
+#pool.overTarget{border-radius:14px;outline:2px dashed var(--accent)}
+.rs-av,.slotAv{object-fit:cover;background:var(--raised);color:var(--accent)}
+.rs-av.fallback,.slotAv.fallback{color:var(--accent);background:var(--tint)}
+.poolFoot,#planInfo,.orderInfo,.orderEmpty,.pastRow,#oldList p,.noPool{font-size:12.5px;color:var(--muted)}
+.poolFoot{min-height:25px}
+.pastRow{border-top:1px solid var(--line);padding:10px 0}
+.pastRow b{font-weight:600;color:var(--soft)}
+.pastRow button{margin-left:auto;color:var(--red);background:var(--raised)}
+.slotHeader{margin:24px 0 15px;justify-content:space-between}
+#addSlot{gap:7px;padding:0 15px;height:38px;border:0;color:white;background:linear-gradient(125deg,#578aff,#264de4);border-radius:10px;box-shadow:0 5px 12px #325aff21;font-size:13px;font-weight:600}
+#addSlot:hover{filter:brightness(1.09);transform:translateY(-1px)}
+#addSlot span{font-size:20px;font-weight:400}
+#slotGrid,#otherRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));align-items:start;gap:16px}
+.pairSlot,.otherOrder{border-radius:var(--radius);background:var(--card);border:1px solid var(--line);padding:19px;box-shadow:var(--shadow);min-width:0;animation:arrive .23s ease}
+.slotTop{margin-bottom:14px}
+.slotTag{font-size:11px;padding:4px 9px}
+.slotTag.live{color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent)}
+.slotTag.mismatch{color:var(--amber);background:color-mix(in srgb,var(--amber) 12%,transparent)}
+.deleteSlot,.unplace{display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:9px;font-size:19px;color:var(--muted);background:none;margin-left:auto}
+.deleteSlot:hover,.unplace:hover{color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent)}
+.pairRoles{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);align-items:center;gap:3px}
+.pairRoles>i{text-align:center;color:var(--muted)}
+.roleCell{position:relative;min-width:0}
+.dropRole{background:var(--bg);border:1px dashed color-mix(in srgb,var(--muted) 55%,transparent);border-radius:15px;padding:15px 8px;display:flex;width:100%;align-items:center;justify-content:center;flex-direction:column;gap:9px;min-width:0;min-height:136px}
+.dropRole span{font-size:10px;font-weight:650;letter-spacing:1.1px;text-transform:uppercase;color:var(--accent)}
+.dropRole[data-role=receiver] span{color:var(--green)}
+.dropRole.filled{background:color-mix(in srgb,var(--accent) 7%,var(--card));border:1px solid var(--line)}
+.dropRole.filled[data-role=receiver]{background:color-mix(in srgb,var(--green) 6%,var(--card))}
+.dropRole i,.slotAv{width:46px;height:46px;border-radius:50%;font-size:19px}
+.dropRole i{display:grid;place-items:center;background:var(--raised);color:var(--muted);font-style:normal;font-size:23px}
+.dropRole:not(.filled) b{font-size:12px;color:var(--muted);font-weight:500}
+.unplace{position:absolute;top:3px;right:3px;height:25px;width:25px;line-height:1;padding:0}
+.deleteSlot{position:relative}
+@media(pointer:coarse){.unplace::after,.deleteSlot::after{content:"";position:absolute;inset:-8px}}
+.moreNote{margin:6px 0 10px;font-size:12px;color:var(--muted)}
+.picking .dropRole,.dragging .dropRole,.selecting .person{border-color:var(--accent)}
+.Prism .dropRole.overTarget{transform:translateY(-3px);background:var(--tint)!important}
+.orderInfo{justify-content:space-between;gap:4px;margin:15px 0 8px;font-size:12px}
+.Prism .orderInfo .rs-st{margin:0;font-size:12px}
+.Prism .orderInfo .rs-st.setup{color:var(--amber)}
+.Prism .rs-prog{height:6px;border:none}
+.orderDetail{margin:6px 0 12px;font-size:11.5px}
+.orderEmpty,.noPool{text-align:center;padding:23px 4px;grid-column:1/-1}
+.orderEmpty{padding-bottom:10px}
+.Prism .rs-ctl{display:block;margin-top:12px}
+.Prism .rs-ctl-s{display:grid;grid-template-columns:minmax(0,1fr) 110px}
+.Prism .rs-ctl-s .in{font-size:13px;height:38px;min-width:0}
+.Prism .rs-ctl-s .in.bad{border-color:var(--red)}
+.rs-num input{min-width:0}
+.Prism .rs-btns{margin-top:10px;width:100%;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.Prism .rs-save,.Prism .rs-rm{font-size:12px;padding:0 13px;white-space:nowrap;height:34px}
+.Prism .rs-save{margin-left:auto}
+.Prism .rs-rm{border:0;background:transparent;font-weight:500;color:var(--muted);padding:0 4px}
+.Prism .rs-rm:hover,.Prism .rs-rm.armed{color:var(--red)}
+.Prism .rs-rm.armed{padding:0 9px;background:color-mix(in srgb,var(--red) 12%,transparent)}
+#planInfo{margin:15px 0 17px}
+.modeSeg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:14px;padding:3px;border-radius:12px;background:var(--raised);border:1px solid var(--line)}
+.modeSeg.unset{border-color:color-mix(in srgb,var(--amber) 60%,transparent)}
+.modeSeg button{height:32px;border:0;border-radius:9px;background:none;color:var(--muted);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;min-width:0}
+.modeSeg button:hover{color:var(--ink)}
+.modeSeg button[aria-pressed=true]{background:var(--card);color:var(--accent);box-shadow:0 1px 3px #1642941f}
+.modeSeg button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.xferWarn,.xferNote{margin:2px 0 4px;font-size:12.5px;line-height:1.45}
+.xferWarn{color:var(--red);font-weight:600}
+.xferNote{color:var(--muted)}
+.Prism .orderInfo .rs-st.short{color:var(--red)}
+.Prism .xfer .rs-num span{white-space:nowrap;flex:none}
+.xferReset{border:0;background:none;padding:0;font:inherit;font-size:12px;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.xferReset:disabled{opacity:.5;cursor:default}
+@media (max-width:480px){.Prism .xfer .rs-ctl-s{grid-template-columns:minmax(0,1fr)}}
+#rsStats{gap:15px 28px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+#rsStats b{font-size:15px;color:var(--ink);font-weight:600;margin-right:4px}
+#moreOrders{margin-top:18px}
+#moreTitle{color:var(--soft);cursor:pointer;font-weight:550;font-size:14px;padding-block:10px}
+#otherRows{margin-top:10px}
+@media(min-width:901px) and (max-height:750px){.Prism .nav{margin:15px 0}.Prism .nav button,.Prism .lock{height:54px}.Prism .side{padding-block:14px}.side .modeToggle{margin-bottom:6px}}
+@media(max-width:900px){
+ .side .modeToggle{margin:0 0 0 auto;flex-direction:row;width:35px;height:35px;order:0;padding:0}
+ .side .modeToggle span{display:none}
+ .Prism .shell .side .conn{margin:0}
+ .Prism .shell .side{gap:9px}
+ .Prism #rsView>.toolbar{padding-bottom:12px}
+ .gate>.modeToggle{right:14px;top:12px}
+}
+@media(max-width:610px){
+ #pool{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:195px;margin-block:11px 6px}
+ .poolFilters{width:100%;gap:7px}
+ .poolFilters .find{flex:1;min-width:112px;padding-inline:9px}
+ .poolFilters .find input{min-width:0;width:100%}
+ #oldToggle{padding-inline:5px;font-size:12px}
+ .person{gap:7px;padding:8px}
+ .person i{display:none}
+ .person .rs-av{width:31px;height:31px}
+ .person span,.dropRole b{font-size:12px}
+ .person small{font-size:11px}
+ .pairSlot,.otherOrder{padding:14px}
+ .slotHeader{margin:17px 0 12px}
+ .poolFoot,#planInfo{font-size:12px}
+ .Prism #rsMain h2{font-size:16px}
+ .Prism #rsPages button{padding-inline:10px}
+ .Prism #rsSync{font-size:11px}
+ .Prism #rsPages{padding:2px}
+ .Prism .rs-ctl-s{grid-template-columns:minmax(0,1fr) 104px}
+ .dropRole{min-height:120px;padding:12px 4px}
+ .dropRole span{font-size:9px}
+ #rsStats{display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:11.5px}
+}
+@media(max-width:370px){
+ .Prism .shell .side{gap:6px}
+ .Prism .side .brand b{font-size:13px}
+ .Prism .side .conn strong{font-size:10px}
+ .Prism .shell .side .lock{width:24px}
+ .unplace{top:0;right:0;font-size:16px;width:20px;height:20px}
+ .Prism .rs-save,.Prism .rs-rm{font-size:11px;padding-inline:6px}
+}
+
+.Prism #rsMain .rs-ctl{background:none}
+.slotHeader h2 small{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:0}
+.Prism.demo #rsView::before{display:none}
+.Prism .rs-ctl .rs-num{background-color:var(--raised)}
+.Prism #rsMain .rs-save.saved{color:var(--green)}
+.Prism .roleCell .dropRole.choosing{border-color:var(--accent);box-shadow:0 0 0 2px var(--tint)}
+#rsMain .rs-prog.queue i{background:var(--accent)}
+@media(max-width:355px){.slotHeader h2 small{font-size:11px}}
+
+/* Inventory membership is a display hint. Either group can fill either slot. */
+#rsMain #pool{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-height:none;overflow:visible;margin:17px 0 11px;padding:0}
+.poolGroup{--cue:var(--green);min-width:0;background:color-mix(in srgb,var(--bg) 62%,var(--card));border:1px solid var(--line);border-radius:16px;padding:14px 12px 12px}
+.poolGroup.senders{--cue:var(--accent)}
+.poolTitle{display:flex;align-items:center;margin:0 3px 11px;gap:8px;flex-wrap:wrap}
+.poolTitle>svg{color:var(--cue)}
+.Prism #rsMain .poolTitle h3{font-size:14px;letter-spacing:-.15px}
+.poolTitle .poolCount{font-size:11.5px;font-weight:650;color:var(--cue);padding:2px 8px;border-radius:20px;background:color-mix(in srgb,var(--cue) 12%,transparent)}
+.poolTitle>small{font-size:11.5px;color:var(--muted);margin-left:auto}
+.poolCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr));align-content:start;max-height:211px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:3px;gap:8px}
+.poolCards .person{background:var(--card);padding:10px 9px;gap:8px;min-height:60px}
+.poolCards .person>span{flex:1}
+.poolCards .person small{color:var(--cue);font-size:12px;line-height:1.55;font-weight:500;overflow:visible}
+.poolCards .person.placed{background:color-mix(in srgb,var(--cue) 6%,var(--card))}
+.poolCards .person:is(:hover,[aria-pressed=true]){background:color-mix(in srgb,var(--cue) 11%,var(--card));border-color:var(--cue)}
+.poolCards .person .slotRef{display:block;color:var(--muted);font-size:10px;line-height:1.45;font-weight:600;align-self:start;margin-top:1px}
+.poolCards .noPool{display:grid;place-items:center;min-height:60px;padding:14px 0}
+#rsMain .poolFoot{padding:1px 2px 0}
+#rsMain .person .rs-av{border-radius:50%;width:32px;height:32px}
+@media(min-width:761px) and (max-width:970px){
+ .poolTitle>small{display:none}
+ .poolCards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .poolCards .person{padding:8px 6px;gap:6px}
+ .poolCards .person>i{display:none!important}
+ .poolCards .person small{font-size:11px}
+}
+@media(max-width:760px){
+ #rsMain #pool{grid-template-columns:minmax(0,1fr);gap:10px}
+ .poolCards{grid-template-columns:repeat(2,minmax(0,1fr));max-height:122px}
+ .poolCards .person{padding:7px;min-height:54px;gap:7px}
+ .poolTitle{margin-bottom:6px}
+ .poolGroup{padding:10px 7px 7px;border-radius:13px}
+ .poolCards .person small{font-size:11.5px}
+}
+@media(max-width:440px){
+ .poolCards .person>i{display:none!important}
+ .poolCards .person small{font-size:11px}
+ .poolCards .person>span{font-size:12px}
+ .poolTitle>small{font-size:11px}
+ #rsMain .person .rs-av{height:27px;width:27px}
+}
+@media(max-width:364px){
+ .poolTitle>small{display:none}
+ #rsMain .person .rs-av{display:none}
+ .poolCards .person{min-height:49px}
+ .poolCards{max-height:112px}
+}
+
+/* Prism form controls */
+.Prism :is(.btn,.rs-save,.rs-rm,.more,.rs-x){
+    border-radius:10px;font-weight:550;transition:background-color .16s,border-color .16s,box-shadow .16s,transform .16s
+}
+.Prism .btn:not(.primary){background-color:var(--raised);border-color:var(--line)}
+.Prism :is(.btn,.more,.rs-x):not(:disabled):hover{
+    border-color:color-mix(in srgb,var(--accent) 56%,var(--line));background-color:var(--tint);color:var(--accent)
+}
+.Prism :is(.btn.primary,.rs-save:not(:disabled),.groups button.on){
+    background:linear-gradient(120deg,#4d80fc,#2852e3);color:#fff;border-color:transparent;
+    box-shadow:inset 0 1px #ffffff20,0 3px 8px #315cf51c
+}
+.Prism :is(.btn.primary,.rs-save):not(:disabled):hover{filter:brightness(1.09);color:white;box-shadow:0 3px 10px #315cf538}
+.Prism :is(.btn.danger,.rs-x):not(:disabled):hover{
+    color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--card));border-color:color-mix(in srgb,var(--red) 45%,var(--line))
+}
+.Prism .groups button:not(.on):hover{background:var(--raised);color:var(--ink)}
+.Prism .s-tbl .s-ck{padding:0 10px;vertical-align:middle;width:40px}
+.Prism .s-tbl thead th{padding-block:11px;color:var(--soft);font-weight:550;vertical-align:middle}
+.Prism .s-tbl th:first-child{border-radius:10px 0 0 10px}
+.Prism .s-tbl th:last-child{border-radius:0 10px 10px 0}
+.Prism .s-tbl tr[data-a]:not(.s-extra){transition:background .16s}
+.Prism .s-tbl tr[data-a]:has(input[data-act="sel"]:checked){background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.Prism input[type=checkbox]{
+    appearance:none;-webkit-appearance:none;display:inline-grid;place-items:center;vertical-align:middle;
+    width:18px;height:18px;flex:0 0 18px;margin:0;padding:0;border-radius:5.5px;
+    background:var(--bg);border:1.5px solid color-mix(in srgb,var(--muted) 65%,var(--line));
+    cursor:pointer;transition:background-color .15s,box-shadow .15s,border-color .15s
+}
+.Prism .s-check input[type=checkbox]{margin-top:2px}
+.Prism input[type=checkbox]::before{
+    content:"";width:11px;height:9px;background:white;transform:scale(.3);opacity:0;
+    clip-path:polygon(0 43%,14% 28%,40% 55%,86% 0,100% 14%,41% 90%);
+    transition:transform .14s ease-out,opacity .12s
+}
+.Prism input[type=checkbox]:is(:checked,:indeterminate){
+    border-color:#477aff;background:linear-gradient(140deg,#5b92ff,#315cf5);box-shadow:0 2px 6px #214fe32e
+}
+.Prism input[type=checkbox]:is(:checked,:indeterminate)::before{transform:scale(1);opacity:1}
+.Prism input[type=checkbox]:indeterminate::before{clip-path:none;width:10px;height:2px;border-radius:3px}
+.Prism input[type=checkbox]:is(:hover,:focus-visible){
+    box-shadow:0 0 0 3px var(--tint);border-color:var(--accent)
+}
+.Prism input[type=checkbox]:disabled{opacity:.55;cursor:default}
+.Prism :is(.in,.ta):focus,.Prism select:focus-visible{
+    border-color:var(--accent);box-shadow:0 0 0 3px var(--tint);outline:0
+}
+.Prism select{font-family:inherit;cursor:pointer;min-width:0}
+.Prism select:is(.in,:where(.filters select)):not(:disabled):hover{border-color:color-mix(in srgb,var(--accent) 60%,var(--line))}
+.Prism select option{background:var(--card);color:var(--ink)}
+.Prism select option:disabled{color:var(--muted)}
+.Prism .s-tbl select.in{min-width:135px}
+.Prism .s-tbl select[data-f=house]{min-width:175px}
+.Prism .s-tbl .s-end .btn+.btn{margin-left:3px}
+.Prism .pick select:focus-visible{box-shadow:none}
+@supports (appearance:base-select) and selector(::picker(select)){
+    .Prism select,.Prism select::picker(select){appearance:base-select;-webkit-appearance:base-select}
+    .Prism select,.Prism select.in{
+        display:inline-flex;align-items:center;justify-content:space-between;gap:8px;
+        background-image:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+    }
+    .Prism select.in{padding-inline:11px}
+    .Prism select.xferHouse>button{all:unset;display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0;height:100%;cursor:pointer}
+    .Prism select.xferHouse selectedcontent{display:block;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .Prism .pick select{padding:0;min-width:0}
+    .Prism select::picker-icon{
+        content:"";width:7px;height:7px;flex:0 0 7px;box-sizing:border-box;
+        border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;
+        color:var(--muted);transform:translateY(-2px) rotate(45deg);margin-right:3px;transition:transform .16s
+    }
+    .Prism select:open::picker-icon{color:var(--accent);transform:translateY(2px) rotate(225deg)}
+    .Prism select:open{border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
+    .Prism .pick:has(select:open){border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
+    .Prism .pick select:open{box-shadow:none}
+    .Prism select::picker(select){
+        box-sizing:border-box;min-width:min(164px,90vw);max-width:calc(100vw - 20px);
+        max-height:min(320px,47dvh);padding:5px;margin-block:5px;
+        border:1px solid color-mix(in srgb,var(--muted) 25%,var(--line));border-radius:14px;
+        background:var(--card);color:var(--ink);box-shadow:0 14px 40px #040b202b,0 3px 9px #0e1e4217;
+        scrollbar-color:color-mix(in srgb,var(--muted) 55%,var(--line)) transparent;
+        scrollbar-width:thin;overflow:auto;overscroll-behavior:contain;scroll-padding-block:5px;
+        font:inherit;animation:openPrismMenu .14s ease-out
+    }
+    [data-mode=dark] .Prism select::picker(select){box-shadow:0 16px 42px #0006,0 2px 7px #0003}
+    .Prism select option{
+        display:flex;align-items:center;gap:12px;padding:8px 11px;min-height:35px;
+        background:transparent;color:var(--soft);font:inherit;font-weight:450;
+        border-radius:9px;white-space:normal;overflow-wrap:anywhere;cursor:pointer;transition:background-color .12s
+    }
+    .Prism select option::checkmark{content:"";order:1;flex:none;margin-left:auto}
+    .Prism select option:checked{background:var(--tint);color:var(--accent);font-weight:600}
+    .Prism select option:checked::checkmark{
+        width:9px;height:5px;border-bottom:2px solid currentColor;border-left:2px solid currentColor;
+        transform:translateY(-1px) rotate(-45deg)
+    }
+    .Prism select option:not(:disabled):is(:hover,:focus){
+        background:color-mix(in srgb,var(--accent) 19%,var(--card));color:var(--ink);outline:0
+    }
+    .Prism select option:not(:disabled):focus-visible{outline:1px solid var(--accent);outline-offset:-1px}
+    .Prism select option:disabled{color:var(--muted);cursor:default;opacity:.65}
+    @keyframes openPrismMenu{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+}
+@media (forced-colors:active){
+    .Prism input[type=checkbox]{appearance:auto}
+    .Prism input[type=checkbox]::before{content:none}
+    .Prism select option:checked{background:Highlight;color:HighlightText}
+}
+@media(pointer:coarse){.Prism select option{min-height:42px}}
+.Prism.demo #ivHist [data-iv]{display:none}
+.Prism .s-bulk{background:color-mix(in srgb,var(--card),var(--bg) 8%);box-shadow:0 6px 26px #060e251a}
+[data-mode=light] .Prism .s-bulk{background:#fff}
+.Prism .s-tbl input::placeholder,.Prism .s-add input::placeholder{color:var(--muted)}
+.Prism #setView>.toolbar{border-radius:13px;padding:7px;backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 78%,transparent)}
+.Prism #setView>.toolbar .groups{border-radius:10px}
+@supports (appearance:base-select) and selector(::picker(select)){
+    .Prism select::picker(select){min-width:min(max(164px,anchor-size(width)),calc(100vw - 20px))}
+    [data-mode=light] .Prism select::picker(select){background:#fff}
+}
+@media(max-width:680px){
+    .Prism #setView>.toolbar{padding-inline:0}
+    .Prism .s-bulk{padding:12px;gap:7px;max-height:34dvh;overflow-y:auto;scrollbar-width:thin}
+    .Prism .s-bulk .s-pair{flex:1 0 100%;gap:8px}
+    .Prism .s-bulk .s-pair label{display:grid;grid-template-columns:80px minmax(0,1fr);flex:1;align-items:center}
+    .Prism .s-bulk .s-pair .in{width:100%;height:34px}
+    .Prism .s-bulk .s-pair .btn{min-width:55px}
+}
+
 </style>
 </head>
-<body>
+<body class="Prism">
 
 <!-- The page itself holds no account data. Everything below the login comes from the Worker,
      and the Worker only answers when it is sent the right password. -->
-<section class="gate" id="gate">
-    <form id="login" autocomplete="off">
-        <div class="logo">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-            </svg>
-        </div>
-        <h1>House Trading Dashboard</h1>
-        <label class="field">
-            <input id="pw" type="password" placeholder="Password" autocomplete="current-password" required autofocus>
-        </label>
-        <button id="go" type="submit">Unlock</button>
-        <div class="msg" id="msg" role="alert"></div>
-    </form>
-</section>
-
-<div id="app" class="shell" hidden>
-    <aside class="side">
-        <div class="brand">
-            <div class="logo">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/>
-                </svg>
-            </div>
-            <b>House Trading</b>
-        </div>
-        <div class="conn" id="conn"><strong id="connTitle">Connected</strong><p class="sub" id="status"></p></div>
-        <nav class="nav" id="nav">
-            <button type="button" class="on" data-view="inv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg>Inventory</button>
-            <button type="button" data-view="set"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Settings</button>
-            <button type="button" data-view="items"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>Item Values</button>
-            <button type="button" data-view="rs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/></svg>Restocking</button>
-        </nav>
-        <button class="lock" id="lockBtn" type="button" title="Hide everything and ask for the password again">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Lock
-        </button>
-    </aside>
-    <div class="page"><div class="page-in">
-    <header class="page-head"><div><h1 id="pageTitle">Inventory Overview</h1></div></header>
+<section class="gate" id="gate"><button type="button" class="modeToggle"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></i><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.2A9.2 9.2 0 0 1 9.8 3.1a9.3 9.3 0 1 0 11 11.1Z"/></svg></i><span>Light mode</span></button>
+ <div class="entry"><div class="illustration"><svg class="scene" viewBox="0 0 600 350" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><g transform="translate(0 9)"><defs><linearGradient id="coverroof" x2="0.6" y2="1"><stop stop-color="#78e0ff"/><stop offset="1" stop-color="#3853fa"/></linearGradient><linearGradient id="coverfront" x2="0.4" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#acdcff"/></linearGradient><linearGradient id="coverside" x2="0.6" y2="1"><stop stop-color="#81c9ff"/><stop offset="1" stop-color="#597aff"/></linearGradient><linearGradient id="coverdoor" x2="1" y2="1"><stop stop-color="#516bff"/><stop offset="1" stop-color="#102bba"/></linearGradient><linearGradient id="coverpad" x2="0.8" y2="1"><stop stop-color="#e4fbff"/><stop offset="1" stop-color="#789fff"/></linearGradient>
+ <filter id="coverblur" x="-60%" y="-70%" width="220%" height="250%"><feGaussianBlur stdDeviation="13"/></filter></defs>
+ <ellipse cx="324" cy="299" rx="155" ry="33" fill="#416ef7" opacity=".34" filter="url(#coverblur)"/>
+ <g transform="translate(0 18)" stroke="white" stroke-width="2" stroke-linejoin="round">
+ <path d="M148 221v15q0 8 10 12l150 68q12 5 24 0l152-68q10-4 10-12v-15" fill="url(#coverside)"/>
+ <path d="M156 212l150-68q14-6 28 0l151 68q18 9 0 18l-151 68q-14 6-28 0l-150-68q-18-9 0-18Z" fill="url(#coverpad)"/></g><g transform="translate(0 -3)" stroke="white" stroke-width="2" stroke-linejoin="round">
+ <path d="M148 221v15q0 8 10 12l150 68q12 5 24 0l152-68q10-4 10-12v-15" fill="url(#coverside)"/>
+ <path d="M156 212l150-68q14-6 28 0l151 68q18 9 0 18l-151 68q-14 6-28 0l-150-68q-18-9 0-18Z" fill="url(#coverpad)"/></g>
+ <g stroke="white" stroke-width="2" stroke-linejoin="round">
+ <path d="M203 202l123 58V152l-61-102-62 57Z" fill="url(#coverfront)"/>
+ <path d="M326 260l106-49V107l-106 45Z" fill="url(#coverside)"/>
+ <path d="M184 115l74-76 107-42 85 109-109 52-78-99-66 63Z" fill="url(#coverroof)"/>
+ <path d="M258 39l107-42 85 109-109 52Z" fill="url(#coverroof)"/>
+ <path d="M184 115l74-76 83 119-14 8-67-98-60 55Z" fill="url(#coverfront)"/>
+ <path d="M244 221v-64l43 20v65" fill="url(#coverdoor)"/>
+ <path d="M352 183l55-26v38l-55 25Z" fill="url(#coverdoor)"/>
+ <path d="M379 170v37m-27-6 55-25"/><circle cx="263" cy="126" r="12" fill="url(#coverside)"/></g><g class="float" transform="translate(104 120) rotate(-16)">
+ <rect x="-32" y="-25" width="64" height="64" rx="17" fill="#92a9fb" opacity=".55"/>
+ <rect x="-32" y="-32" width="64" height="64" rx="17" fill="url(#coverfront)" stroke="#fff" stroke-width="2"/>
+ <g transform="translate(-18 -18) scale(1.5)" stroke="#375dee" stroke-width="2" stroke-linecap="round" fill="none" stroke-linejoin="round"><path d="M2 12h5l3-9 4.5 18 3-9H22"/></g></g><g class="float" transform="translate(513 63) rotate(15)">
+ <rect x="-32" y="-25" width="64" height="64" rx="17" fill="#92a9fb" opacity=".55"/>
+ <rect x="-32" y="-32" width="64" height="64" rx="17" fill="url(#coverfront)" stroke="#fff" stroke-width="2"/>
+ <g transform="translate(-18 -18) scale(1.5)" stroke="#375dee" stroke-width="2" stroke-linecap="round" fill="none" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 5l9 5"/></g></g><g class="float" transform="translate(532 250) rotate(14)">
+ <rect x="-32" y="-25" width="64" height="64" rx="17" fill="#92a9fb" opacity=".55"/>
+ <rect x="-32" y="-32" width="64" height="64" rx="17" fill="url(#coverfront)" stroke="#fff" stroke-width="2"/>
+ <g transform="translate(-18 -18) scale(1.5)" stroke="#375dee" stroke-width="2" stroke-linecap="round" fill="none" stroke-linejoin="round"><path d="M12 2v20M17 6.5Q16 5 12 5C5 5 5 11 12 12s7 7 0 7q-4 0-5.5-2"/></g></g></g></svg><div class="brand"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 29l17-10 17 10-17 10z" fill="#2748de"/><path d="M3 21l17-10 17 10-17 10z" fill="#4579ff"/><path d="M3 13 20 3l17 10-17 10z" fill="#79bdff"/><path d="M13 13 20 9l7 4-7 4z" fill="white"/></svg><div><b>House Trading</b><small>Prism</small></div></div></div>
+ <form id="login" autocomplete="off">
+ <h1>Welcome back</h1><p>Unlock your House Trading dashboard.</p>
+ <label for="pw">Dashboard password</label>
+ <div class="field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></svg><input id="pw" type="password" placeholder="Enter password" autocomplete="current-password" required autofocus>
+ <button type="button" id="reveal" aria-label="Show password" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12Q12 -3 22 12 12 27 2 12M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg></button></div>
+ <button id="go" type="submit">Unlock</button><div class="msg" id="msg" role="alert"></div>
+ <a href="./preview.html" class="demoLink">View sample dashboard <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+ </form></div></section><div id="app" class="shell" hidden><aside class="side"><div class="brand"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 29l17-10 17 10-17 10z" fill="#2748de"/><path d="M3 21l17-10 17 10-17 10z" fill="#4579ff"/><path d="M3 13 20 3l17 10-17 10z" fill="#79bdff"/><path d="M13 13 20 9l7 4-7 4z" fill="white"/></svg><div><b>House Trading</b><small>Prism</small></div></div><nav class="nav" id="nav" aria-label="Main"><small>Workspace</small>
+ <button type="button" data-view="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Overview</button><button type="button" data-view="inv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg>Inventory</button><button type="button" data-view="activity"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-9 4.5 18 3-9H22"/></svg>Activity</button><small>Management</small>
+ <button type="button" data-view="items"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>Item Values</button><button type="button" data-view="rs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/></svg>Restocking</button><button type="button" data-view="set"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Settings</button></nav>
+ <button type="button" class="modeToggle"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></i><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.2A9.2 9.2 0 0 1 9.8 3.1a9.3 9.3 0 1 0 11 11.1Z"/></svg></i><span>Light mode</span></button><div class="conn" id="conn"><strong id="connTitle"></strong><p id="status"></p></div>
+ <button class="lock" id="lockBtn" type="button" title="Lock dashboard"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></svg><span>Lock</span></button></aside><div class="page"><div class="page-in"><header class="page-head"><div class="page-titles"><h1 id="pageTitle">Overview</h1>
+ <span id="today"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4"/></svg><span></span></span></div>
+ <div class="actions" id="actions"><label class="find"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6"/></svg><input id="lookup" autocomplete="off" type="search" aria-label="Search accounts or houses" placeholder="Search accounts or houses"><kbd>/</kbd></label>
+ <label class="pick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><select id="scope" aria-label="Account group"></select></label>
+ <button id="export" title="Export filtered accounts to CSV" aria-label="Export accounts to CSV"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Export</span></button></div></header><main id="homeView" hidden>
+ <div class="metrics"><section class="hero"><svg class="scene" viewBox="0 0 600 350" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><g transform="translate(0 9)"><defs><linearGradient id="heroroof" x2="0.6" y2="1"><stop stop-color="#78e0ff"/><stop offset="1" stop-color="#3853fa"/></linearGradient><linearGradient id="herofront" x2="0.4" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#acdcff"/></linearGradient><linearGradient id="heroside" x2="0.6" y2="1"><stop stop-color="#81c9ff"/><stop offset="1" stop-color="#597aff"/></linearGradient><linearGradient id="herodoor" x2="1" y2="1"><stop stop-color="#516bff"/><stop offset="1" stop-color="#102bba"/></linearGradient><linearGradient id="heropad" x2="0.8" y2="1"><stop stop-color="#e4fbff"/><stop offset="1" stop-color="#789fff"/></linearGradient>
+ <filter id="heroblur" x="-60%" y="-70%" width="220%" height="250%"><feGaussianBlur stdDeviation="13"/></filter></defs>
+ <ellipse cx="324" cy="299" rx="155" ry="33" fill="#416ef7" opacity=".34" filter="url(#heroblur)"/>
+ <g transform="translate(0 18)" stroke="white" stroke-width="2" stroke-linejoin="round">
+ <path d="M148 221v15q0 8 10 12l150 68q12 5 24 0l152-68q10-4 10-12v-15" fill="url(#heroside)"/>
+ <path d="M156 212l150-68q14-6 28 0l151 68q18 9 0 18l-151 68q-14 6-28 0l-150-68q-18-9 0-18Z" fill="url(#heropad)"/></g><g transform="translate(0 -3)" stroke="white" stroke-width="2" stroke-linejoin="round">
+ <path d="M148 221v15q0 8 10 12l150 68q12 5 24 0l152-68q10-4 10-12v-15" fill="url(#heroside)"/>
+ <path d="M156 212l150-68q14-6 28 0l151 68q18 9 0 18l-151 68q-14 6-28 0l-150-68q-18-9 0-18Z" fill="url(#heropad)"/></g>
+ <g stroke="white" stroke-width="2" stroke-linejoin="round">
+ <path d="M203 202l123 58V152l-61-102-62 57Z" fill="url(#herofront)"/>
+ <path d="M326 260l106-49V107l-106 45Z" fill="url(#heroside)"/>
+ <path d="M184 115l74-76 107-42 85 109-109 52-78-99-66 63Z" fill="url(#heroroof)"/>
+ <path d="M258 39l107-42 85 109-109 52Z" fill="url(#heroroof)"/>
+ <path d="M184 115l74-76 83 119-14 8-67-98-60 55Z" fill="url(#herofront)"/>
+ <path d="M244 221v-64l43 20v65" fill="url(#herodoor)"/>
+ <path d="M352 183l55-26v38l-55 25Z" fill="url(#herodoor)"/>
+ <path d="M379 170v37m-27-6 55-25"/><circle cx="263" cy="126" r="12" fill="url(#heroside)"/></g><g class="float" transform="translate(104 120) rotate(-16)">
+ <rect x="-32" y="-25" width="64" height="64" rx="17" fill="#92a9fb" opacity=".55"/>
+ <rect x="-32" y="-32" width="64" height="64" rx="17" fill="url(#herofront)" stroke="#fff" stroke-width="2"/>
+ <g transform="translate(-18 -18) scale(1.5)" stroke="#375dee" stroke-width="2" stroke-linecap="round" fill="none" stroke-linejoin="round"><path d="M2 12h5l3-9 4.5 18 3-9H22"/></g></g><g class="float" transform="translate(513 63) rotate(15)">
+ <rect x="-32" y="-25" width="64" height="64" rx="17" fill="#92a9fb" opacity=".55"/>
+ <rect x="-32" y="-32" width="64" height="64" rx="17" fill="url(#herofront)" stroke="#fff" stroke-width="2"/>
+ <g transform="translate(-18 -18) scale(1.5)" stroke="#375dee" stroke-width="2" stroke-linecap="round" fill="none" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 5l9 5"/></g></g><g class="float" transform="translate(532 250) rotate(14)">
+ <rect x="-32" y="-25" width="64" height="64" rx="17" fill="#92a9fb" opacity=".55"/>
+ <rect x="-32" y="-32" width="64" height="64" rx="17" fill="url(#herofront)" stroke="#fff" stroke-width="2"/>
+ <g transform="translate(-18 -18) scale(1.5)" stroke="#375dee" stroke-width="2" stroke-linecap="round" fill="none" stroke-linejoin="round"><path d="M12 2v20M17 6.5Q16 5 12 5C5 5 5 11 12 12s7 7 0 7q-4 0-5.5-2"/></g></g></g></svg><div id="lead"></div></section><div id="numbers"></div></div>
+ <div class="panels"><section class="pane mix"><div class="cap"><h2>Item breakdown</h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></div><div id="mix"></div></section><section class="pane compare"><div class="cap"><h2>Account comparison</h2><div class="seg" id="metrics"><button data-metric="value">Value</button><button data-metric="total">Items</button><button data-metric="pets">Pets</button></div></div>
+ <div id="chart"></div></section><section class="pane feed"><div class="cap"><h2>Latest trades</h2><button class="linkto" data-jump="activity">View activity <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div><div id="latest"></div></section></div>
+ </main>
+ <main id="activityView" hidden><section class="pane"><div class="cap"><h2>Account activity <span id="actCount"></span></h2>
+ <div class="filters"><select id="health" aria-label="Filter by status"><option value="">All statuses</option><option value="live">Online</option><option value="recent">Away</option><option value="stale">Offline</option><option value="low">Out of houses</option></select>
+ <select id="order" aria-label="Sort accounts"><option value="lastTradeAt">Latest trade</option><option value="seenAt">Latest check-in</option><option value="value">Highest value</option><option value="username">Account name</option></select></div></div>
+ <div id="log"></div></section></main>
     <div class="stats" id="stats"></div>
 
     <div class="wrap" id="invView">
@@ -602,7 +1389,7 @@ details summary { cursor: pointer; color: #7cc8fa; font-size: 14px; margin-top: 
             <div class="groups" id="groups" role="group" aria-label="Group"></div>
             <label class="search">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                <input id="q" type="search" placeholder="Search accounts" autocomplete="off" spellcheck="false">
+                <input id="q" type="search" placeholder="Search accounts or houses" autocomplete="off" spellcheck="false">
             </label>
         </section>
 
@@ -641,23 +1428,6 @@ details summary { cursor: pointer; color: #7cc8fa; font-size: 14px; margin-top: 
             <h2>Uploads</h2>
             <div id="ivHist"></div>
         </section>
-        <section class="card">
-            <h2>Price list <span class="s-pill" id="ivCount" hidden></span></h2>
-            <div class="s-row iv-bar" id="ivBar" hidden>
-                <div class="groups" id="ivTypes" role="group" aria-label="Item type"></div>
-                <label class="search">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                    <input id="ivQ" type="search" placeholder="Search items, e.g. shadow dragon mega fly" autocomplete="off" spellcheck="false">
-                </label>
-                <select class="in iv-sort" id="ivSort" aria-label="Sort">
-                    <option value="price">Highest price</option>
-                    <option value="cheap">Lowest price</option>
-                    <option value="name">Name</option>
-                </select>
-            </div>
-            <div id="ivTable"></div>
-            <div class="iv-foot" id="ivFoot"></div>
-        </section>
     </div>
 
     <!-- Restocking: what restocking_site.lua is doing on every account (senders build + list, receivers collect).
@@ -672,18 +1442,31 @@ details summary { cursor: pointer; color: #7cc8fa; font-size: 14px; margin-top: 
         </section>
 
         <div id="rsMain">
-        <div class="stats" id="rsStats"></div>
-        <section class="card">
-            <div class="rs-head">
-                <h2>Receiver accounts <span class="s-pill" id="rsAcctN"></span><span class="s-pill warn" id="rsSetupN" hidden></span><span class="s-pill" id="rsFreeS" hidden></span></h2>
-            </div>
-            <div id="rsAccts"></div>
-        </section>
-        <section class="card">
-            <h2>Failed <span class="s-pill" id="rsFailN"></span></h2>
-            <div id="rsFail"></div>
-        </section>
-        </div>
+<section class="pane poolPane">
+ <div class="cap">
+ <h2>Accounts <span id="poolN"></span></h2>
+ <div class="poolFilters"><button type="button" id="oldToggle" aria-pressed="false" hidden>Inactive</button><label class="find"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6"/></svg><input type="search" id="poolQ" placeholder="Find an account" aria-label="Find an account" autocomplete="off"></label></div>
+ </div>
+ <div id="pool">
+<section class="poolGroup receivers" aria-labelledby="receiverHeading">
+ <div class="poolTitle"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9v11h14V9M10 20v-6h4v6"/></svg><h3 id="receiverHeading">Inventory accounts</h3><span class="poolCount" id="receiverCount">0</span><small>Either role</small></div>
+ <div id="receiverPool" class="poolCards"></div>
+</section>
+<section class="poolGroup senders" aria-labelledby="senderHeading">
+ <div class="poolTitle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><circle cx="12" cy="12" r="3"/><path d="M5 12h.2M19 12h-.2"/></svg><h3 id="senderHeading">Other accounts</h3><span class="poolCount" id="senderCount">0</span><small>Either role</small></div>
+ <div id="senderPool" class="poolCards"></div>
+</section>
+</div>
+ <div class="poolFoot"><span id="poolHint" role="status">Drag from either list into either role, or tap an account and then a slot.</span>
+ <button type="button" id="cancelPick" hidden>Cancel</button></div>
+ <div id="oldList" hidden></div>
+</section>
+<div class="slotHeader"><h2>Slots <span id="slotN"></span><small>Sets roles in game</small></h2><button type="button" id="addSlot"><span>+</span> Add slot</button></div>
+<div id="rsAccts"><div id="slotGrid"></div>
+<details id="moreOrders" hidden><summary id="moreTitle">Orders off the board</summary><p class="moreNote">These accounts are in no receiver box, so they have no role. An order here counts again once its account is back in a receiver box.</p><div id="otherRows"></div></details></div>
+<div id="planInfo">The slots set each account's role in game.</div>
+<div id="rsStats"></div>
+</div>
 
         <!-- Houses: the house files senders clone from (the script downloads them from the Worker). -->
         <div id="rsHousesPage" hidden>
@@ -713,12 +1496,31 @@ details summary { cursor: pointer; color: #7cc8fa; font-size: 14px; margin-top: 
 </div>
 
 <script>
+function applyMode(mode){
+    document.documentElement.dataset.mode=mode;
+    const label=mode==='light'?'Dark mode':'Light mode';
+    document.querySelectorAll('.modeToggle').forEach(b=>{
+        b.lastElementChild.textContent=label;
+        b.title='Switch to '+label.toLowerCase();
+        b.setAttribute('aria-label',b.title);
+    });
+}
+applyMode(document.documentElement.dataset.mode);
+document.querySelectorAll('.modeToggle').forEach(b=>b.onclick=()=>{
+    const mode=document.documentElement.dataset.mode==='dark'?'light':'dark';
+    applyMode(mode);
+    try { localStorage.setItem('prism.mode',mode); } catch {}
+});
+window.addEventListener('storage',e=>{if(e.key==='prism.mode')applyMode(e.newValue==='light'?'light':'dark')});
+</script>
+<script>
 // ── the only line to edit ────────────────────────────────────────────────────
 // Your Cloudflare Worker's address, exactly as the Worker page shows it, e.g.
 //   const API_URL = "https://house-trading.yourname.workers.dev";
 const API_URL = "https://house-trading.nova-39153a.workers.dev";
 // ─────────────────────────────────────────────────────────────────────────────
 
+const SAMPLE = false, STYLE = 2;
 const API = API_URL.trim().replace(/\/+$/, "");
 const HEADSHOT = id => `https://api.newstargeted.com/roblox/users/v1/avatar-headshot?userid=${encodeURIComponent(id)}&size=150x150&format=Png&isCircular=false`;
 const ITEM_IMG = kind => `https://cdn.playadopt.me/items/${encodeURIComponent(kind)}.png`;
@@ -760,7 +1562,7 @@ async function askWorker(pw) {
     if (res.ok && body && Array.isArray(body.accounts)) return { kind: "ok", body };
     if (res.status === 401) return { kind: "wrong", triesLeft: body && body.triesLeft };
     if (res.status === 429) return { kind: "locked", retryAfter: (body && body.retryAfter) || 900 };
-    return { kind: "error", detail: (body && body.error) || `HTTP ${res.status}` };
+    return { kind: "error", status: res.status, detail: (body && body.error) || `HTTP ${res.status}` };
 }
 
 const waitWords = s => { const m = Math.ceil(s / 60); return m <= 1 ? "a minute" : `${m} minutes`; };
@@ -772,8 +1574,10 @@ function showMsg(text, bad) {
 
 $("login").addEventListener("submit", async e => {
     e.preventDefault();
+    if(SAMPLE) return;
     const pw = $("pw").value;
     if (!pw) return;
+    if($("go").disabled) return;
     $("go").disabled = true;
     $("go").textContent = "Checking…";
     showMsg("");
@@ -798,11 +1602,12 @@ function unlock(pw, body) {
     password = pw;
     $("pw").value = "";
     showMsg("");
+    showView("home");
     load(body);
     $("gate").hidden = true;
     $("app").hidden = false;
     clearInterval(refreshTimer);
-    refreshTimer = setInterval(refresh, REFRESH_MS);
+    if (!SAMPLE) refreshTimer = setInterval(refresh, REFRESH_MS);
 }
 
 // Coming back to the tab: catch up right away instead of waiting for the next tick.
@@ -814,6 +1619,7 @@ function lock(reason) {
     clearInterval(refreshTimer);
     ACCOUNTS = []; GROUPS = [];
     state.open.clear();
+    resetBoard();
     resetSettings();
     resetItems();
     resetRestock();
@@ -825,7 +1631,7 @@ function lock(reason) {
 }
 
 async function refresh() {
-    if (!password || document.hidden) return;   // a background tab doesn't poll
+    if (!password || document.hidden || SAMPLE) return;   // a background tab doesn't poll
     const mine = session;
     const r = await askWorker(password);
     if (mine !== session) return;
@@ -889,7 +1695,9 @@ function setStatus(text, bad) {
     $("status").textContent = text;
     $("status").className = "sub";
     $("conn").className = bad ? "conn bad" : "conn";
-    $("connTitle").textContent = bad ? "Problem" : "Connected";
+    $("connTitle").textContent = SAMPLE ? "Sample data" : bad ? "Refresh failed" : "Connected";
+    $("status").textContent = SAMPLE ? "Offline preview" : bad ? text : "Updated " + clock(lastLoad) + " · 10s";
+    $("conn").title = $("status").textContent;
 }
 
 // ── rendering ────────────────────────────────────────────────────────────────
@@ -999,12 +1807,12 @@ function renderAccounts() {
     }
     const q = state.q.trim().toLowerCase();
     const html = ACCOUNTS
-        .filter(a => inGroup(a) && (!q || a.username.toLowerCase().includes(q)))
+        .filter(a => inGroup(a) && (!q || a.username.toLowerCase().includes(q) || a.house.toLowerCase().includes(q)))
         .map(card).join("");
     $("accounts").innerHTML = html || `<div class="empty">No accounts match.</div>`;
 }
 
-function render() { renderStats(); renderGroups(); renderAccounts(); }
+function render() { renderStats(); renderGroups(); renderAccounts(); updateBoard(); if (S.view === "rs" && RS.at) syncPlan(); }
 
 // ── wiring ───────────────────────────────────────────────────────────────────
 $("lockBtn").addEventListener("click", () => {
@@ -1127,7 +1935,7 @@ const RE_GROUP = /^[A-Za-z0-9_]{1,40}$/, RE_ACCOUNT = /^[A-Za-z0-9_]{3,20}$/,
       RE_HOUSE = /^[A-Za-z0-9_ -]{1,60}$/, RE_SET = /^[A-Za-z0-9_ -]{1,40}$/;
 
 const S = {
-    view: "inv", loaded: false, busy: false, version: 0, savedAt: 0, doc: null, base: "", history: [],
+    view: "home", loaded: false, busy: false, version: 0, savedAt: 0, doc: null, base: "", history: [],
     tab: "accounts", set: "Default", q: "", sel: new Set(), open: new Set(), openCats: new Set(), posText: {}, posErr: {}, msg: null,
 };
 let IMP = null;   // import dialog state
@@ -1175,7 +1983,7 @@ function resetSettings() {
     IMP = null;
     closeModal();
     for (const id of ["setTabs", "setMsg", "setBody", "setState"]) $(id).innerHTML = "";
-    showView("inv");
+    showView("home");
 }
 
 window.addEventListener("beforeunload", e => { if (password && settingsDirty()) { e.preventDefault(); e.returnValue = ""; } });
@@ -1197,16 +2005,24 @@ async function post(path, extra) {
     if (res.status === 401) return { kind: "wrong" };
     if (res.status === 409) return { kind: "conflict", body: body || {} };
     if (res.status === 429) return { kind: "locked", retryAfter: (body && body.retryAfter) || 900 };
-    return { kind: "error", detail: (body && body.error) || `HTTP ${res.status}` };
+    return { kind: "error", status: res.status, detail: (body && body.error) || `HTTP ${res.status}` };
 }
 const failText = r => r.kind === "offline" ? "can't reach the dashboard server"
     : r.kind === "locked" ? `locked out for ${waitWords(r.retryAfter)}` : r.detail;
 
 // ── switching pages ──────────────────────────────────────────────────────────
-const VIEW_TITLES = { inv: "Inventory Overview", set: "Settings", items: "Item Values", rs: "Restocking" };
+const VIEW_TITLES = { home: "Overview", activity: "Activity", inv: "Inventory", set: "Settings", items: "Item Values", rs: "Restocking" };
 function showView(v) {
     if (!VIEW_TITLES[v]) v = "inv";
     S.view = v;
+    $("homeView").hidden = v !== "home";
+    $("activityView").hidden = v !== "activity";
+    $("actions").hidden = !["home","activity"].includes(v);
+    document.querySelectorAll("#nav button").forEach(b=>b.dataset.view===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+    document.body.dataset.tab=v;
+    if(password) { updateBoard(); window.scrollTo(0,0); }
+    const panel=$(v+"View");
+    if (password && panel && !matchMedia("(prefers-reduced-motion: reduce)").matches) panel.animate([{opacity:.3,transform:"translateY(7px)"},{opacity:1,transform:"none"}],{duration:280,easing:"ease-out"});
     $("nav").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.view === v));
     $("invView").hidden = v !== "inv";
     $("stats").hidden = v !== "inv";
@@ -1308,7 +2124,14 @@ function renderSettings() {
     renderSaveState();
     renderMsg();
     const tabs = { accounts: accountsTab, messages: messagesTab, adverts: advertsTab, positions: positionsTab, general: generalTab };
+    const focused = document.activeElement;
+    const selection = focused.matches('input[type="checkbox"][data-act]') && $("setBody").contains(focused)
+        ? focused.getAttribute('aria-label') : null;
     $("setBody").innerHTML = tabs[S.tab]();
+    for (const box of $("setBody").querySelectorAll('input[type=checkbox]')) {
+        box.indeterminate = box.hasAttribute("data-mixed");
+        if (selection && box.getAttribute('aria-label') === selection) box.focus({preventScroll:true});
+    }
 }
 
 // Accounts ────────────────────────────────────────────────────────────────────
@@ -1334,7 +2157,8 @@ function accountsTab() {
             .filter(([n, a]) => !q || n.toLowerCase().includes(q) || a.house.toLowerCase().includes(q))
             .sort(([n1, a1], [n2, a2]) => ci(a1.house, a2.house) || ci(n1, n2));
         if (q && !rows.length) continue;
-        const allOn = rows.length > 0 && rows.every(([n]) => S.sel.has(n));
+        const selectedCount = rows.filter(([n]) => S.sel.has(n)).length;
+        const allOn = rows.length > 0 && selectedCount === rows.length;
         html += `<section class="card" data-g="${esc(g)}">
             <h2>${esc(g)} <span class="s-pill">${plural(total, "account")}</span>
                 <span class="s-tools">
@@ -1342,7 +2166,7 @@ function accountsTab() {
                     <button class="btn small danger" data-act="deleteGroup">Delete</button>
                 </span></h2>
             ${rows.length ? `<div class="s-scroll"><table class="s-tbl">
-                <thead><tr><th class="s-ck"><input type="checkbox" data-act="selAll" ${allOn ? "checked" : ""} title="Select all"></th>
+                <thead><tr><th class="s-ck"><input type="checkbox" data-act="selAll" aria-label="Select all visible accounts in ${esc(g)}" ${selectedCount && !allOn ? "data-mixed" : ""} ${allOn ? "checked" : ""} title="Select all"></th>
                     <th>Account</th><th>House</th><th>Min accept</th><th>Message set</th><th></th></tr></thead>
                 <tbody>${rows.map(([n, a]) => acctRow(n, a, sets)).join("")}</tbody>
             </table></div>` : ""}
@@ -1361,11 +2185,11 @@ function acctRow(n, a, sets) {
     const house = a.house.trim();
     const note = houseNote(house);
     let html = `<tr data-a="${esc(n)}">
-        <td class="s-ck"><input type="checkbox" data-act="sel" ${S.sel.has(n) ? "checked" : ""}></td>
+        <td class="s-ck"><input type="checkbox" data-act="sel" aria-label="Select ${esc(n)}" ${S.sel.has(n) ? "checked" : ""}></td>
         <td><button class="s-link" data-act="renameAcct" title="Rename">${esc(n)}</button></td>
         <td>${houseSelect(a.house)}${note}</td>
         <td><input class="in s-num" type="number" min="0" step="any" data-f="min_accept" value="${esc(a.min_accept)}"></td>
-        <td><select class="in" data-f="message_set">${sets.map(s =>
+        <td><select class="in" data-f="message_set" aria-label="Message set for ${esc(n)}">${sets.map(s =>
             `<option value="${esc(s)}" ${s === a.message_set ? "selected" : ""}>${esc(s)}</option>`).join("")}</select></td>
         <td class="s-end">
             <button class="btn small" data-act="toggleMore" title="Own suggestion range / message delay">${ov ? `More (${ov})` : "More"}</button>
@@ -1386,7 +2210,7 @@ function houseSelect(current, id) {
     const opts = [`<option value="" ${cur ? "" : "selected"}>${id ? "Pick a house" : "No house"}</option>`]
         .concat(list.map(h => `<option value="${esc(h)}" ${h === cur ? "selected" : ""}>${esc(h)}</option>`));
     if (cur && !list.includes(cur)) opts.push(`<option value="${esc(cur)}" selected>${esc(cur)} (no adverts)</option>`);
-    return `<select class="in" ${id ? `id="${id}"` : `data-f="house"`}>${opts.join("")}</select>`;
+    return `<select class="in" ${id ? `id="${id}"` : `data-f="house" aria-label="House"`}>${opts.join("")}</select>`;
 }
 
 const houseNote = house => !house ? `<div class="s-note s-bad">No house</div>`
@@ -1865,7 +2689,7 @@ function act(name, el, e) {
 
 $("setView").addEventListener("click", e => {
     if (!password) return;
-    const tab = e.target.closest("[data-tab]");
+    const tab = e.target.closest("#setTabs button[data-tab]");
     if (tab) { S.tab = tab.dataset.tab; return renderSettings(); }
     const b = e.target.closest("[data-act]");
     if (b && (S.loaded || b.dataset.act === "reload")) act(b.dataset.act, b, e);
@@ -2340,7 +3164,6 @@ $("modal").addEventListener("drop", e => {
 // Upload, which sends the file's exact bytes. Each script.lua learns of a new list
 // from its settings check (at every start, then every 5 minutes) and loads it in place.
 
-const IV_PAGE = 100;            // price list rows per "Show more"
 const IV_TOP = 10;              // biggest price changes listed before an upload
 const IV_NAMES_MAX = 300;       // names listed under "new" / "gone" / "all price changes"
 const IV_TYPE_ORDER = ["pet", "petwear", "transport", "toy", "stroller", "egg", "gift", "potion"];
@@ -2360,10 +3183,8 @@ const ivType = v => { const s = ivStr(v).toLowerCase().replace(/[_\-\s]+/g, "");
 const IV = {};
 function resetItems() {
     Object.assign(IV, { loaded: false, busy: false, loadErr: "", info: null, list: null, listVersion: "", listBusy: false,
-        listErr: "", pending: null, msg: null, q: "", type: "all", sort: "price", shown: IV_PAGE });
-    for (const id of ["ivStats", "ivMsg", "ivCheck", "ivHist", "ivTypes", "ivTable", "ivFoot"]) $(id).innerHTML = "";
-    $("ivQ").value = "";
-    $("ivSort").value = "price";
+        listErr: "", pending: null, msg: null });
+    for (const id of ["ivStats", "ivMsg", "ivCheck", "ivHist"]) $(id).innerHTML = "";
     $("ivFile").value = "";
 }
 resetItems();
@@ -2465,7 +3286,7 @@ async function ivFailure(res) {
     try { body = await res.json(); } catch {}
     if (res.status === 401) return { kind: "wrong" };
     if (res.status === 429) return { kind: "locked", retryAfter: (body && body.retryAfter) || 900 };
-    return { kind: "error", detail: (body && body.error) || `HTTP ${res.status}` };
+    return { kind: "error", status: res.status, detail: (body && body.error) || `HTTP ${res.status}` };
 }
 
 // The bytes of one kept list.
@@ -2498,15 +3319,15 @@ async function loadItemInfo() {
     IV.loaded = true;
     IV.info = r.body;
     renderItems();
-    loadCurrentList();
 }
 
-// The list in use, for the price table and to compare a new file with.
+// Fetch the current file only for a pending upload comparison.
 async function loadCurrentList() {
     const cur = IV.info && IV.info.current;
-    if (!cur || IV.listBusy || (IV.list && IV.listVersion === cur.version)) return;
+    if (!cur || IV.pending?.state !== "ready" || IV.pending.version === cur.version ||
+        IV.listBusy || (IV.list && IV.listVersion === cur.version)) return;
     IV.listBusy = true; IV.listErr = "";
-    renderIvTable();
+    renderIvCheck();
     const mine = session;
     const r = await ivFetchFile(cur.version);
     if (mine !== session) return;
@@ -2519,7 +3340,7 @@ async function loadCurrentList() {
         else { IV.list = read.items; IV.listVersion = r.version; }
     }
     renderItems();
-    loadCurrentList();          // the list in use changed while this one was on its way
+    if (IV.info?.current?.version !== cur.version) loadCurrentList();
 }
 
 // ── picking, checking and uploading a file ───────────────────────────────────
@@ -2548,7 +3369,9 @@ async function ivPick(files) {
     if (mine !== session || IV.pending?.token !== token) return;
     if (read.error) return bad(read.error);
     Object.assign(IV.pending, { state: "ready", buf, version, read });
+    IV.listErr = "";
     renderIvCheck();
+    loadCurrentList();
 }
 
 async function ivUpload() {
@@ -2574,7 +3397,7 @@ async function ivUpload() {
     if (res && res.ok && body && body.current) {
         IV.info = body;
         IV.list = p.read.items; IV.listVersion = p.version; IV.listErr = "";
-        IV.pending = null; IV.shown = IV_PAGE;
+        IV.pending = null;
         IV.msg = { kind: "ok", html: `Uploaded <b>${esc(p.name)}</b> (${ivN(p.read.items.length)} items). Every running script switches to it
             at its next settings check, within 5 minutes, and a script that starts or hops servers loads it straight away.` };
         return renderItems();
@@ -2597,7 +3420,7 @@ async function ivRestore(el) {
     if (mine !== session) return;
     if (r.kind === "wrong") return lock("The password was changed. Enter the new one.");
     if (r.kind !== "ok") { el.disabled = false; return ivSay("bad", `Couldn't switch to it: ${esc(ivFailText(r))}`); }
-    IV.info = r.body; IV.shown = IV_PAGE;
+    IV.info = r.body;
     IV.msg = { kind: "ok", html: `Back to <b>${esc(h.name)}</b> from ${esc(exact(h.uploadedAt))}. Every script switches to it within 5 minutes.` };
     renderItems();
     loadCurrentList();
@@ -2635,7 +3458,7 @@ const ivMoney = n => n === null ? `<span class="s-warn">no price</span>` : usd(n
 
 function ivSay(kind, html) { IV.msg = { kind, html }; renderIvMsg(); }
 
-function renderItems() { renderIvStats(); renderIvMsg(); renderIvCheck(); renderIvHist(); renderIvTypes(); renderIvTable(); }
+function renderItems() { renderIvStats(); renderIvMsg(); renderIvCheck(); renderIvHist(); }
 
 function renderIvStats() {
     const info = IV.info, c = info && info.current;
@@ -2710,7 +3533,7 @@ function renderIvCheck() {
     let compare;
     if (same) compare = `<p class="s-hint">This is exactly the list the scripts use now, so there's nothing to upload.</p>`;
     else if (!cur) compare = `<p class="s-hint">The first list on the site, so there's nothing to compare it with.</p>`;
-    else if (IV.listErr) compare = `<p class="s-hint s-warn">Can't compare it with the list in use: that one couldn't be loaded (${esc(IV.listErr)}).</p>`;
+    else if (IV.listErr) compare = `<p class="s-hint s-warn">Can't compare it with the list in use: that one couldn't be loaded (${esc(IV.listErr)}). <button class="btn small" type="button" data-iv="retryList">Retry comparison</button></p>`;
     else if (!IV.list || IV.listVersion !== cur.version) compare = `<p class="s-hint">Comparing with the list in use…</p>`;
     else {
         if (p.diffFor !== IV.listVersion) { p.diff = ivDiff(IV.list, r.items); p.diffFor = IV.listVersion; }
@@ -2747,68 +3570,14 @@ function renderIvHist() {
         : `<p class="nothing">Nothing uploaded yet.</p>`;
 }
 
-const ivReady = () => !!(IV.info && IV.info.current && IV.list && IV.listVersion === IV.info.current.version);
-
-function renderIvTypes() {
-    $("ivBar").hidden = !ivReady();
-    if (!ivReady()) return void ($("ivTypes").innerHTML = "");
-    const counts = ivTypeCounts(IV.list);
-    if (IV.type !== "all" && !counts.some(([t]) => t === IV.type)) IV.type = "all";
-    $("ivTypes").innerHTML = [["all", IV.list.length], ...counts].map(([t, n]) => `<button type="button" data-ivtype="${esc(t)}"
-        class="${t === IV.type ? "on" : ""}">${esc(t === "all" ? "All" : t)} <span class="n">${ivN(n)}</span></button>`).join("");
-}
-
-function ivFiltered() {
-    const words = IV.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const list = IV.list.filter(it => (IV.type === "all" || it.type === IV.type) && words.every(w => it.search.includes(w)));
-    const dear = (a, b) => (b.price ?? -1) - (a.price ?? -1);
-    const byName = (a, b) => ivColl.compare(a.name, b.name);
-    if (IV.sort === "cheap") list.sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity) || byName(a, b));
-    else if (IV.sort === "name") list.sort((a, b) => byName(a, b) || dear(a, b));
-    else list.sort((a, b) => dear(a, b) || byName(a, b));
-    return list;
-}
-
-function renderIvTable() {
-    const el = $("ivTable"), foot = $("ivFoot"), info = IV.info;
-    foot.innerHTML = "";
-    $("ivCount").hidden = !ivReady();
-    if (!info) return void (el.innerHTML = "");
-    if (!info.current) return void (el.innerHTML = `<p class="nothing">Once a list is uploaded, every item and its price shows up here.</p>`);
-    if (IV.listErr) {
-        return void (el.innerHTML = `<p class="nothing s-bad">Couldn't load the list: ${esc(IV.listErr)}.
-            <button class="btn small" type="button" data-iv="retryList">Try again</button></p>`);
-    }
-    if (!ivReady()) return void (el.innerHTML = `<div class="empty">Loading the list…</div>`);
-    $("ivCount").textContent = `${ivN(IV.list.length)} items`;
-    const list = ivFiltered();
-    if (!list.length) return void (el.innerHTML = `<p class="nothing">Nothing matches.</p>`);
-    const shown = list.slice(0, IV.shown);
-    el.innerHTML = `<div class="s-scroll"><table class="s-tbl iv-tbl"><thead><tr><th></th><th>Item</th><th>Type</th><th>Rarity</th>
-        <th class="s-end">Price</th><th class="s-end" title="avgPrice in items.json">Avg price</th></tr></thead><tbody>${shown.map(it => `<tr>
-        <td class="iv-pic">${it.img ? `<img class="iv-thumb ${it.form}" loading="lazy" decoding="async" alt="" src="${esc(it.img)}">`
-            : `<span class="iv-thumb ${it.form}"></span>`}</td>
-        <td>${ivNameCell(it)}</td>
-        <td class="iv-cap">${esc(it.type || "—")}</td>
-        <td class="iv-cap">${esc(it.rare.replace(/_/g, " ") || "—")}</td>
-        <td class="s-end iv-price">${ivMoney(it.price)}</td>
-        <td class="s-end iv-dim">${it.avg === null ? "—" : usd(it.avg)}</td></tr>`).join("")}</tbody></table></div>`;
-    const left = list.length - shown.length;
-    foot.innerHTML = `<span>Showing ${ivN(shown.length)} of ${ivN(list.length)}</span>${left
-        ? `<button class="iv-more" type="button" data-iv="more">Show ${ivN(Math.min(IV_PAGE, left))} more</button>` : ""}`;
-}
-
 // Called by showView when the tab opens.
 function openItems() {
     if (!IV.loaded) return loadItemInfo();
     renderItems();
-    loadCurrentList();
 }
 
 // ── wiring ───────────────────────────────────────────────────────────────────
 $("itemsView").addEventListener("click", e => {
-    const t = e.target.closest("[data-ivtype]");
-    if (t) { IV.type = t.dataset.ivtype; IV.shown = IV_PAGE; renderIvTypes(); return renderIvTable(); }
     const b = e.target.closest("[data-iv]");
     if (!b || b.disabled) return;
     const acts = {
@@ -2816,7 +3585,6 @@ $("itemsView").addEventListener("click", e => {
         cancel: () => { IV.pending = null; renderIvCheck(); },
         restore: () => ivRestore(b),
         download: () => ivDownload(b),
-        more: () => { IV.shown += IV_PAGE; renderIvTable(); },
         retry: loadItemInfo,
         retryList: () => { IV.listErr = ""; loadCurrentList(); },
     };
@@ -2827,9 +3595,6 @@ $("ivFile").addEventListener("change", e => {
     e.target.value = "";            // the same file can be picked again
     if (files.length) ivPick(files);
 });
-$("ivQ").addEventListener("input", e => { IV.q = e.target.value; IV.shown = IV_PAGE; renderIvTable(); });
-$("ivSort").addEventListener("change", e => { IV.sort = e.target.value; IV.shown = IV_PAGE; renderIvTable(); });
-
 // A file dropped anywhere on this page is taken, so a near miss doesn't open the
 // file in the tab (and lose the password).
 const ivDropping = e => !!password && !$("itemsView").hidden && $("modal").hidden
@@ -2848,14 +3613,6 @@ document.addEventListener("drop", e => {
     ivPick([...e.dataTransfer.files]);
 });
 
-// A picture that doesn't load leaves an empty square.
-$("itemsView").addEventListener("error", e => {
-    const img = e.target;
-    if (!(img instanceof HTMLImageElement) || !img.classList.contains("iv-thumb")) return;
-    const s = document.createElement("span");
-    s.className = img.className;
-    img.replaceWith(s);
-}, true);
 </script>
 
 <script>
@@ -2867,13 +3624,15 @@ $("itemsView").addEventListener("error", e => {
 const RS_STEPS = [["buy", "Buy", "Buy a new house"], ["clear", "Clear", "Clear the default furniture"], ["textures", "Walls", "Apply wall and floor textures"],
     ["furniture", "Items", "Place the furniture"], ["list", "List", "List the house for trade"], ["trade", "Trade", "Trade it to the receiver"]];
 const RS_POLL_MS = 8000;
-const RS_EMPTY = { houseFiles: [], receivers: [], ids: {}, slots: [], waitingReceivers: [], waitingSenders: [], stocked: [], traded: [], partial: [], failed: [] };
+const RS_EMPTY = { houseFiles: [], receivers: [], ids: {}, slots: [], waitingReceivers: [], waitingSenders: [], stocked: [], traded: [], partial: [],
+    plan: { slots: [], version: 0, savedAt: 0 }, present: [], xfers: [] };
 const RS = { page: "main", data: null, busy: false, at: 0, err: "", saved: null, key: "" };
 const rsD = () => RS.data || RS_EMPTY;
 
 function resetRestock() {
     Object.assign(RS, { data: null, busy: false, at: 0, err: "", saved: null, key: "" });
-    for (const id of ["rsStats", "rsAccts", "rsFail", "rsHList", "rsHInfo"]) $(id).innerHTML = "";
+    resetPlan();
+    for (const id of ["rsStats", "rsHList", "rsHInfo"]) $(id).innerHTML = "";
     $("rsHList").rsHtml = "";
     $("rsHText").value = $("rsHName").value = "";
 }
@@ -2890,10 +3649,17 @@ function rsLoad(body) {
         slots: list(body.slots).map(x => ({ ...x, startTime: t(x.startTime) })),
         waitingReceivers: list(body.waitingReceivers).map(x => ({ ...x, since: t(x.since) })),
         waitingSenders: list(body.waitingSenders).map(x => ({ ...x, canBuild: list(x.canBuild), since: t(x.since) })),
-        stocked: list(body.stocked).map(x => ({ ...x, finish: t(x.finish) })),
+        stocked: list(body.stocked).map(x => ({ ...x, seenAt:t(x.seenAt), finish: t(x.finish) })),
         traded: list(body.traded).map(x => ({ ...x, start: t(x.start), finish: t(x.finish) })),
         partial: list(body.partial).map(x => ({ ...x, finish: t(x.finish) })),
-        failed: list(body.failed).map(x => ({ ...x, finish: t(x.finish) })),
+        // the slot board as saved on the Worker, and every account whose script asked for its role
+        plan: isObj(body.plan) ? { slots: list(body.plan.slots).filter(isObj).map(x => ({ sender: String(x.sender || ""), receiver: String(x.receiver || ""),
+                mode: x.mode === "transfer" || x.mode === "" ? x.mode : "clone", house: String(x.house || ""), count: Number(x.count) || 0 })),
+            version: Number(body.plan.version) || 0, savedAt: t(body.plan.savedAt) } : { slots: [], version: 0, savedAt: 0 },
+        present: list(body.present).map(x => ({ ...x, seenAt: t(x.seenAt) })),
+        // transfer slots: houses handed over so far
+        xfers: list(body.xfers).filter(isObj).map(x => ({ ...x, updated: t(x.updated) })),
+
     };
     RS.at = Date.now();
     RS.err = "";
@@ -2912,9 +3678,11 @@ async function rsFetch() {
     if (RS.busy || !password) return;
     RS.busy = true;
     const mine = session;
+    const previous=RS.data;
     const r = await post("/api/restock/state");
     if (mine !== session) return;
     RS.busy = false;
+    if (previous!==RS.data) return;
     // a failed poll still redraws, so the empty lists say why
     if (rsAnswer(r, mine) || (password && mine === session)) renderRestock();
 }
@@ -2938,14 +3706,9 @@ const rsN = n => Number(n).toLocaleString("en-US");
 const rsS = n => n === 1 ? "" : "s";
 const BUCKS_ICON = "https://static.wikia.nocookie.net/adoptme/images/1/1e/Bucks.png/revision/latest/scale-to-width-down/20?cb=20211117081630";
 const rsBucks = n => `<span class="bucks" title="${rsN(n)} bucks"><img src="${BUCKS_ICON}" alt="" width="20" height="20" referrerpolicy="no-referrer">${rsN(n)}</span>`;
-function rsDur(ms) {
-    const s = Math.max(0, Math.floor(ms / 1000));
-    const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, sec = s % 60;
-    return h ? `${h}h ${String(m).padStart(2, "0")}m` : `${m}m ${String(sec).padStart(2, "0")}s`;
-}
-const rsAcct = name => rsD().receivers.find(r => r.name === name);
+const rsAcct = name => rsD().receivers.find(r => sameName(r.name,name));
 // Roblox user id for a headshot: the receiver's own report, a sender's, or an inventory account of the same name.
-const rsId = name => rsAcct(name)?.userId || rsD().ids[name] || ACCOUNTS.find(a => a.username === name)?.userId || 0;
+const rsId = name => rsAcct(name)?.userId || rsD().ids[name] || ACCOUNTS.find(a => sameName(a.username,name))?.userId || Object.entries(rsD().ids).find(([n])=>sameName(n,name))?.[1] || 0;
 // Same headshot the inventory uses; the page-wide error handler swaps in the letter if it won't load.
 function rsAv(name, cls = "rs-av") {
     const id = rsId(name), letter = esc((name[0] || "?").toUpperCase());
@@ -2972,7 +3735,7 @@ function rsState(r) {
         const verb = RS_VERB[slot.stage] || "Trading", of = Math.max(1, slot.target - slot.start);
         return ["run", `${verb}…`, `house ${Math.max(1, Math.min(slot.final - slot.start + 1, of))} of ${of}${slot.id ? ` · #${slot.id}` : ""}`];
     }
-    if (!r.house || !r.want) return ["setup", "Needs setup", `<span data-rs-since="${r.firstSeen}">${rsDur(Date.now() - r.firstSeen)}</span>`];
+    if (!r.house || !r.want) return ["setup", "Needs setup", ""];
     if (!rsHasFile(r.house)) return ["nofile", "Not restocking", "no house file"];
     const w = D.waitingReceivers.find(x => x.name === r.name);
     if (w) return ["queue", "Waiting for sender", rsNum(w.id)];
@@ -2987,31 +3750,578 @@ const rsHasFile = name => !!rsHouse(name);
 
 // The top of a receiver card: sender | receiver. d is what's in the boxes under it
 // (not saved yet maybe), so "clones N" follows the typing.
-function rsTop(r, d) {
-    const slot = rsD().slots.find(s => s.receiver === r.name), st = rsStocked(r.name);
-    let sender;
-    if (slot) {
-        sender = `${rsAv(slot.sender, "rs-big")}<b>${esc(slot.sender)}</b><small>${rsBucks(slot.bucks)}</small>`;
-    } else if (st && rsFull(r)) {
-        sender = `${rsAv(st.sender, "rs-big")}<b>${esc(st.sender)}</b><small>${rsBucks(st.bucks)} left</small>`;
-    } else {
-        // a finished order starts over when it's saved again; a running one counts what it already got
-        const same = (d.house || "") === (r.house || "") && (d.want || 0) === (r.want || 0);
-        const n = rsFull(r) ? (same ? 0 : d.want || 0) : (d.want || 0) - rsGot(r), cost = rsHouse(d.house)?.cost;
-        const line = !d.house || !d.want ? "pick a house and how many below"
-            : !rsHasFile(d.house) ? "there's no file for that house"
-            : n > 0 ? `next free sender clones <strong>${n}</strong> × ${esc(d.house)}${cost ? `<br>about ${rsBucks(cost * n)}` : ""}`
-            : "nothing to clone, it got them all";
-        sender = `<div class="avatar rs-big fallback nobody">?</div><b class="iv-dim">No sender yet</b><small>${line}</small>`;
-    }
-    // the bar: houses the receiver got out of the houses to add (live while trading)
-    const [cls] = rsState(r), want = d.want || r.want || 0, got = rsGot(r, slot ? Math.max(slot.final, r.owns) : r.owns);
-    const pct = want ? Math.min(100, got / want * 100) : 0;
-    return `<div class="rs-bar">${rsStateHtml(r)}<div class="rs-prog ${cls}" title="${got} of ${want || "?"} houses"><i style="width:${pct}%"></i></div></div>
-        <div class="rs-pc"><div class="rs-side s"><span>Sender</span>${sender}</div><i></i>
-        <div class="rs-side r"><span>Receiver</span>${rsAv(r.name, "rs-big")}<b>${esc(r.name)}</b>
-            <small>owns <strong>${r.owns}</strong> houses · seen ${ago(Date.now() - r.seenAt)}</small></div></div>`;
+// The slot board is saved on the Worker and sets every account's role in game: the sender
+// box makes it a sender, the receiver box a receiver, and an account on no slot has no role.
+const idleLimit=100*3600000;
+const normalized=name=>String(name||'').trim().toLowerCase();
+const sameName=(a,b)=>!!a&&normalized(a)===normalized(b);
+const roles=['sender','receiver'];
+// mode: 'clone' builds copies of the receiver's order, 'transfer' hands over furnished houses
+// the sender already has, '' isn't picked yet (a new slot: nothing runs until it is).
+const slotBlank=()=>({sender:'',receiver:'',mode:'',house:'',count:0});
+const XFER_MAX=500;
+const XFER_SPARE_COST=240;  // bucks for the empty Tiny Home a sender keeps before its last house goes
+const isRunning=name=>rsD().slots.some(s=>sameName(s.receiver,name)||sameName(s.sender,name));
+const plan={slots:[],ready:false,pick:'',drag:'',focus:null,old:false,active:new Map(),past:[],names:new Map(),base:0,saving:false,dirty:false,unsaved:'',version:0,stamp:'',poolStamp:''};
+const tipText='Drag from either list into either role, or tap an account and then a slot.';
+const hint=message=>{$('poolHint').textContent=message||tipText;$('cancelPick').hidden=!(plan.pick||plan.focus)};
+function resetPlan(){
+    plan.version++;
+    Object.assign(plan,{slots:[],ready:false,pick:'',drag:'',focus:null,old:false,active:new Map(),past:[],names:new Map(),base:0,saving:false,dirty:false,unsaved:'',stamp:'',poolStamp:''});
+    for(const id of ['receiverPool','senderPool','receiverCount','senderCount','slotGrid','otherRows','oldList','moreTitle','poolN','slotN'])$(id).replaceChildren();
+    $('oldList').lastMarkup='';stopDrag();$('poolQ').value='';$('oldList').hidden=$('moreOrders').hidden=$('oldToggle').hidden=true;
+    $('moreOrders').open=false;$('oldToggle').textContent='Inactive';$('oldToggle').setAttribute('aria-pressed','false');
+    $('rsSync').textContent='';$('rsSync').title='';hint();rsPage('main');
 }
+// Inventory supplies the matching names only. A restock report supplies attendance.
+// Accounts on the board (keep) stay in it while offline, so their role isn't lost.
+function roster(keep=new Set()){
+    const D=rsD(), now=Date.now(), people=new Map(), expired=[];
+    const inventory=new Map(ACCOUNTS.map(a=>[normalized(a.username),a]));
+    const metric=value=>value!==null && value!==undefined && String(value).trim()!=='' &&
+        Number.isFinite(Number(value)) && Number(value)>=0 ? Number(value) : null;
+    function report(name,time,{live=false,houses,bucks,known=false}={}){
+        const id=normalized(name);
+        if(!id)return;
+        const inv=inventory.get(id);
+        const p=people.get(id)||{id,name:inv?.username||name,receiver:!!inv,time:0,live:false,houses:metric(inv?.houses),bucks:null};
+        const fresh=live||Number(time)>now-LIVE_MS;
+        p.time=Math.max(p.time,Number(time)||0);
+        p.live=p.live||live;
+        p.known=p.known||known;
+        if(fresh){
+            p.houses=metric(houses)??p.houses;
+            p.bucks=metric(bucks)??p.bucks;
+        }
+        people.set(id,p);
+    }
+    for(const p of D.present)report(p.name,p.seenAt,{houses:p.owns,bucks:p.bucks,known:true});
+    for(const s of D.stocked)report(s.sender,s.seenAt||s.finish,{bucks:s.bucks});
+    for(const r of D.receivers)report(r.name,r.seenAt,{houses:r.owns,bucks:r.bucks});
+    // The Worker expires abandoned queues and runs. Their start time is not their last check-in.
+    for(const s of D.waitingSenders)report(s.name,0,{live:true,bucks:s.bucks});
+    for(const r of D.waitingReceivers)report(r.name,0,{live:true,houses:r.owns,bucks:r.bucks});
+    for(const s of D.slots){
+        report(s.sender,0,{live:true,bucks:s.bucks});
+        report(s.receiver,0,{live:true,houses:s.final??s.start});
+    }
+    for(const id of keep)if(!people.has(id)){
+        const inv=inventory.get(id);
+        people.set(id,{id,name:inv?.username||plan.names.get(id)||id,receiver:!!inv,time:0,live:false,houses:metric(inv?.houses),bucks:null});
+    }
+    for(const [id,p] of people){
+        p.offline=!p.live&&(!p.time||now-p.time>=LIVE_MS);
+        if(p.offline&&!keep.has(id)&&!p.known){
+            expired.push(p);people.delete(id);continue;
+        }
+        p.label=(p.receiver
+            ? p.houses===null?'Houses unknown':rsN(p.houses)+(p.houses===1?' house':' houses')
+            : p.bucks===null?'Bucks unknown':rsN(p.bucks)+' bucks')+(p.offline?' · offline':'');
+    }
+    return {people,expired};
+}
+function activeReceiver(r){
+    return !!r&&((r.seenAt>0&&Date.now()-r.seenAt<LIVE_MS)||rsD().slots.some(s=>sameName(s.receiver,r.name))||
+        rsD().waitingReceivers.some(s=>sameName(s.name,r.name)));
+}
+
+function validReceiver(r){
+    return !!r&&(Date.now()-r.seenAt<idleLimit&&r.seenAt>0||rsD().slots.some(s=>sameName(s.receiver,r.name))||rsD().waitingReceivers.some(s=>sameName(s.name,r.name)));
+}
+const registered=id=>rsD().receivers.find(r=>sameName(r.name,id));
+const enrolled=id=>{const r=registered(id);return validReceiver(r)?r:null};
+function rsTop(r,d){
+    const run=rsD().slots.find(s=>sameName(s.receiver,r.name));
+    const done=rsD().stocked.find(s=>sameName(s.receiver,r.name)&&Date.now()-s.finish<idleLimit);
+    const target=d.want||r.want||0,got=rsGot(r,run?Math.max(run.final,r.owns):r.owns);
+    const percent=target?Math.min(100,got/target*100):0;
+    const [cls,label]=rsState(r);
+    const line=run?'Live sender · '+esc(run.sender):done&&rsFull(r)?'Stocked by '+esc(done.sender):'Owns '+rsN(r.owns)+' · '+(r.seenAt?ago(Date.now()-r.seenAt):'No recent report');
+    const cost=rsHouse(d.house)?.cost,remaining=rsFull(r)?d.want:Math.max(0,d.want-got);
+    return `<div class="orderInfo"><span class="rs-st ${cls}">${esc(label)}</span><span>${line}</span></div>
+        <div class="rs-prog ${cls}" title="${got} of ${target}"><i style="width:${percent}%"></i></div>
+        <div class="orderInfo orderDetail"><span>${target?num(got)+' / '+num(target)+' houses':'Select a house and quantity'}</span><span>${cost&&remaining>0?'Est. '+rsN(cost*remaining)+' bucks':''}</span></div>`;
+}
+const boardIds=()=>new Set(plan.slots.flatMap(s=>roles.map(k=>s[k]).filter(Boolean)));
+const nameOf=id=>id?plan.active.get(id)?.name||plan.names.get(id)||id:'';
+// Take the board the Worker has. An empty one shows two blank slots, saved with the first change.
+function serverBoard(){
+    const p=rsD().plan;
+    for(const s of p.slots)for(const k of roles)if(s[k])plan.names.set(normalized(s[k]),s[k]);
+    plan.slots=p.slots.map(s=>({sender:normalized(s.sender),receiver:normalized(s.receiver),mode:s.mode,house:s.house,count:s.count}));
+    plan.base=p.version;
+    while(plan.slots.length<2)plan.slots.push(slotBlank());
+}
+function planNote(){
+    $('planInfo').textContent=plan.unsaved?'Slots not saved ('+plan.unsaved+'). Trying again…'
+        :plan.saving||plan.dirty?'Saving slots…'
+        :'The slots set each account\'s role in game: the sender box makes it a sender, the receiver box a receiver, and an account on no slot has no role. A slot either clones (the sender builds copies of the receiver\'s order) or transfers (the sender hands over furnished houses it already has, of the picked house file\'s type – any furniture layout, so files of the same type send the same houses – and stops after the number set). Scripts pick up a change within about 20 seconds (45 for an account on no slot); a restock that is running stops after the house it is on. Both accounts of a slot have to run on the same PC and be in the same game server. Taking a receiver off the board keeps its clone order for when it is back in a receiver box. A transfer\'s count goes with its receiver: it starts from 0 again when that receiver leaves the transfer slots (its slot deleted or switched to cloning, or another receiver put in its place) or the house or count changes; moved to another slot with the same house and count, it carries on, and so does a new sender on the same slot.';
+}
+// Every change to the board is saved on the Worker straight away; changes made meanwhile go in the next save.
+function persistPlan(){
+    if(!plan.ready||SAMPLE)return;
+    plan.dirty=true;planNote();
+    if(!plan.saving)savePlan();
+}
+async function savePlan(){
+    const mine=session;
+    plan.saving=true;
+    while(plan.dirty&&mine===session&&password){
+        plan.dirty=false;
+        const slots=plan.slots.map(s=>({sender:nameOf(s.sender),receiver:nameOf(s.receiver),mode:s.mode,house:s.house,count:s.count}));
+        const r=await post('/api/restock/plan',{slots,version:plan.base});
+        if(mine!==session)return;
+        if(r.kind==='conflict'){
+            const fresh=r.body&&r.body.state;
+            if(fresh&&rsAnswer({kind:'ok',body:fresh},mine)){
+                // the same board is saved already (a save retried after a dropped answer): nothing was lost
+                const key=list=>JSON.stringify(list.map(x=>[normalized(x.sender),normalized(x.receiver),x.mode,normalized(x.house),Number(x.count)||0]));
+                if(key(rsD().plan.slots)===key(plan.slots)){plan.unsaved='';plan.base=rsD().plan.version;continue}
+            }
+            // another tab or device saved first: show its board instead of overwriting it
+            Object.assign(plan,{saving:false,dirty:false,unsaved:'',ready:false});
+            clearChoice();
+            if(fresh)renderRestock();else rsFetch();
+            hint('The slots were saved from another tab or device first, so that board is shown now. Make your change again.');
+            return;
+        }
+        if(r.kind==='error'&&r.status>=400&&r.status<500&&r.status!==429){
+            Object.assign(plan,{saving:false,dirty:false,unsaved:'',ready:false});
+            clearChoice();rsFetch();
+            hint('The slots were not saved: '+r.detail+'. The saved board is shown again.');
+            return;
+        }
+        if(!rsAnswer(r,mine)){
+            if(mine!==session)return;
+            plan.unsaved=failText(r);plan.dirty=false;plan.saving=false;planNote();
+            return;
+        }
+        plan.unsaved='';plan.base=rsD().plan.version;
+    }
+    plan.saving=false;
+    if(mine===session)renderRestock();
+}
+const RS_MAX_SLOTS=60;
+function syncPlan(){
+    $('addSlot').disabled=!RS.at||plan.slots.length>=RS_MAX_SLOTS;
+    if(!RS.at){for(const id of ['receiverPool','senderPool'])$(id).textContent=RS.err?'Could not load accounts. Retrying…':'Loading accounts…';return}
+    if(!plan.ready){serverBoard();plan.ready=true}
+    else if(plan.unsaved&&!plan.saving){plan.dirty=true;savePlan()}
+    // saved somewhere else (another device, or a removed receiver): show that
+    else if(!plan.saving&&!plan.dirty&&!plan.drag&&rsD().plan.version!==plan.base){serverBoard();clearChoice()}
+    const {people,expired}=roster(boardIds());
+    plan.active=people;plan.past=expired;
+    if(plan.pick&&!people.has(plan.pick))clearChoice();
+    if(plan.focus&&!plan.slots[plan.focus.i])clearChoice();
+    planNote();
+    if(!plan.drag)paintPlan();
+}
+function locate(id){
+    if(!id)return null;
+    for(const [i,s] of plan.slots.entries())for(const k of roles)if(s[k]===id)return {i,k};
+    return null;
+}
+function clearChoice(){
+    plan.pick='';plan.focus=null;hint();
+}
+// Running pairs (sender -> receiver) that the board `next` no longer has, or gives another job
+// (clone or transfer, or for a transfer the house or the number).
+function stopsLive(next){
+    const at=(slots,r)=>slots.find(x=>x.sender===normalized(r.sender)&&x.receiver===normalized(r.receiver));
+    const job=x=>x.mode+'|'+(x.mode==='transfer'?normalized(x.house)+'|'+x.count:'');
+    return rsD().slots.filter(r=>{
+        const a=r.sender&&r.receiver&&at(plan.slots,r);
+        if(!a)return false;
+        const b=at(next,r);
+        return !b||job(a)!==job(b);
+    });
+}
+// Transfer slots whose houses sent so far this change would count from 0 again: the site
+// drops a receiver's progress once it is in no transfer slot, or its house or number changes
+// (a house or number left blank keeps it).
+function lostXfers(next){
+    return plan.slots.filter(s=>s.mode==='transfer'&&s.receiver&&xferSent(s)>0).filter(s=>{
+        const n=next.find(x=>x.mode==='transfer'&&x.receiver===s.receiver);
+        return !n||!!(n.house&&Number(n.count)>0&&(normalized(n.house)!==normalized(s.house)||Number(n.count)!==Number(s.count)));
+    });
+}
+// What removing an account from restocking loses: the houses its transfer slot sent so far.
+function xferLossNote(name){
+    const id=normalized(name);
+    const s=plan.slots.find(x=>x.mode==='transfer'&&x.receiver===id&&xferSent(x)>0);
+    return s?' Its transfer slot has sent '+xferSent(s)+' of '+s.count+' houses; that count goes back to 0, so the full number would be sent again if it is put back.':'';
+}
+// Apply a change to a copy of the board; ask first if it stops a running restock, or if
+// it would make a transfer slot send its houses again from 0.
+function change(edit){
+    const next=plan.slots.map(s=>({...s}));
+    if(edit(next)===false)return false;
+    const stop=stopsLive(next);
+    if(stop.length&&!confirm('This stops the running restock '+stop.map(r=>r.sender+' \u2192 '+r.receiver).join(', ')+' after the house it is on. Continue?'))return false;
+    const lost=lostXfers(next);
+    if(lost.length&&!confirm(lost.map(s=>'Slot '+(plan.slots.indexOf(s)+1)+' has transferred '+xferSent(s)+' of '+s.count+' houses to '+nameOf(s.receiver)).join('; ')+'. This change counts '+(lost.length>1?'them':'it')+' from 0 again, so the full number would be sent again. Continue?'))return false;
+    plan.slots=next;
+    clearChoice();persistPlan();paintPlan();
+    return true;
+}
+function put(id,i,k){
+    if(!plan.active.has(id)||!plan.slots[i]||!roles.includes(k))return;
+    // Swapping within one role keeps both accounts' roles; someone in the other role goes back to the pool.
+    const ok=change(next=>{
+        const pos=locate(id),slot=next[i];
+        if(pos)next[pos.i][pos.k]=pos.k===k?slot[k]:'';
+        slot[k]=id;
+    });
+    if(ok)hint(plan.active.get(id).name+' assigned as '+k+' in slot '+(i+1)+'.');
+    else{clearChoice();paintPlan()}
+}
+function showPool(){
+    const q=normalized($('poolQ').value);
+    const all=[...plan.active.values()].sort((a,b)=>Number(!!locate(a.id))-Number(!!locate(b.id))||Number(!!a.offline)-Number(!!b.offline)||ci(a.name,b.name));
+    const free=all.filter(p=>!locate(p.id)).length;
+    $('poolN').textContent=free+' free · '+all.length+' total';
+    const stamp=JSON.stringify([q,plan.pick,all.map(p=>[p.id,p.name,p.label,p.receiver,locate(p.id),rsId(p.name)])]);
+    if(stamp!==plan.poolStamp){
+        plan.poolStamp=stamp;
+        for(const group of ['receiver','sender']){
+            const matches=all.filter(p=>p.receiver===(group==='receiver'));
+            const visible=matches.filter(p=>p.id.includes(q));
+            const section=$(group+'Pool');
+            const scroll=section.scrollTop;
+            const focused=section.contains(document.activeElement)?document.activeElement.dataset.person:null;
+            $(group+'Count').textContent=q?visible.length+' / '+matches.length:String(matches.length);
+            section.innerHTML=visible.map(p=>{
+                const loc=locate(p.id);
+                const assigned=loc?'Slot '+(loc.i+1)+' · '+loc.k:'';
+                const title=[p.name,p.label,assigned].filter(Boolean).join(' · ');
+                return `<button type="button" class="person ${loc?'placed':''}" draggable="true" data-person="${esc(p.id)}" aria-pressed="${plan.pick===p.id}" aria-label="${esc(title)}" title="${esc(title)}">
+                    ${rsAv(p.name)}<span>${esc(p.name)}<small>${esc(p.label)}</small></span>
+                    ${loc?`<i class="slotRef" aria-hidden="true">${loc.k==='sender'?'S':'R'}${loc.i+1}</i>`:'<i aria-hidden="true">⠿</i>'}</button>`;
+            }).join('')||`<div class="noPool">${q?'No matching accounts.':group==='receiver'?'No Inventory accounts have run the restock script this week.':'No other accounts have run the restock script this week.'}</div>`;
+            if(focused)Array.from(section.children).find(b=>b.dataset.person===focused)?.focus({preventScroll:true});
+            section.scrollTop=q!==section.lastQuery?0:scroll;
+            section.lastQuery=q;
+        }
+    }
+    const past=new Map(plan.past.map(p=>[p.id,p]));
+    for(const r of rsD().receivers)if(!activeReceiver(r)&&!plan.active.has(normalized(r.name)))past.set(normalized(r.name),{name:r.name,time:r.seenAt,id:normalized(r.name)});
+    $('oldToggle').hidden=!past.size;
+    $('oldToggle').textContent='Inactive · '+past.size;
+    $('oldList').hidden=!past.size||!plan.old;
+    $('oldToggle').setAttribute('aria-pressed',String(plan.old));
+    if(!$('oldList').hidden){
+        const html=`<p>These accounts have not run the restock script this week. A fresh report brings them back. Receiver registrations can be removed after 100 hours of inactivity.</p>`+[...past.values()].sort((a,b)=>b.time-a.time).map(p=>{
+            const receiver=registered(p.id);
+            return `<div class="pastRow"><b>${esc(p.name)}</b><span>${receiver?'Receiver report':'Sender report'} · ${p.time?ago(Date.now()-p.time):'No check-in'}</span>${receiver&&!validReceiver(receiver)&&!SAMPLE&&!isRunning(p.id)&&locate(p.id)?.k!=='sender'?`<button type="button" data-retire="${esc(receiver.name)}">Remove receiver</button>`:''}</div>`;
+        }).join('');
+        if($('oldList').lastMarkup!==html){$('oldList').innerHTML=html;$('oldList').lastMarkup=html}
+    }
+}
+
+function zone(s,i,k){
+    const p=plan.active.get(s[k]),title=k==='sender'?'Sender':'Receiver';
+    const choose=plan.focus?.i===i&&plan.focus.k===k;
+    return `<div class="roleCell"><button type="button" class="dropRole ${p?'filled':''} ${choose?'choosing':''}" data-slot="${i}" data-role="${k}" ${p?`draggable="true" data-move="${esc(p.id)}"`:''} aria-label="Slot ${i+1} ${title} · ${p?esc(p.name):'empty'}">
+        <span>${title}</span>${p?rsAv(p.name,'slotAv')+`<b>${esc(p.name)}</b>`:'<i>+</i><b>Drop or select</b>'}</button>
+        ${p?`<button type="button" class="unplace" data-clear-role="${k}" data-idx="${i}" title="Unassign ${esc(p.name)}" aria-label="Unassign ${esc(p.name)}">×</button>`:''}</div>`;
+}
+// Has this account's script read this role from the board lately?
+const inGame=(id,role)=>rsD().present.some(p=>normalized(p.name)===id&&p.role===role&&Date.now()-p.seenAt<3*60e3);
+// A transfer slot's progress: houses sent for the slot's current house and number. It
+// belongs to the receiver's slot, whoever sends.
+function xferSent(s){
+    const x=rsD().xfers.find(x=>normalized(x.receiver)===s.receiver);
+    return x&&normalized(x.house)===normalized(s.house)&&Number(x.count)===Number(s.count)?Math.min(Number(x.sent)||0,s.count):0;
+}
+// Houses that went over on top of the count (a trade that showed up very late).
+function xferExtra(s){
+    const x=rsD().xfers.find(x=>normalized(x.receiver)===s.receiver);
+    return x&&normalized(x.house)===normalized(s.house)&&Number(x.count)===Number(s.count)?Math.max(0,Number(x.extra)||0):0;
+}
+// The sender's own count of furnished houses of the type (null: it hasn't looked yet).
+function xferHave(s,file){
+    const p=rsD().present.find(p=>normalized(p.name)===s.sender&&p.role==='sender');
+    // trusted as long as the worker trusts it (RS_XFER_FRESH_MS), so the page and the receiver agree
+    if(!p||!file||p.xferHave==null||Date.now()-p.seenAt>3*60e3)return null;
+    const t=normalized(p.xferType);
+    return t&&(t===normalized(file.typeKey)||t===normalized(file.type)||t===normalized(file.typeName))?Number(p.xferHave):null;
+}
+// Houses of the type the sender couldn't open (slow phone): maybe furnished, not in xferHave.
+function xferMaybe(s,file){
+    if(xferHave(s,file)==null)return 0;
+    const p=rsD().present.find(p=>normalized(p.name)===s.sender&&p.role==='sender');
+    return Math.max(0,Number(p&&p.xferMaybe)||0);
+}
+// The sender would have to send its last house and can't buy the empty one to keep
+// (the game won't trade an account's only house): null, or { can, bucks }.
+function xferPoor(s,have,left){
+    const p=rsD().present.find(p=>normalized(p.name)===s.sender&&p.role==='sender');
+    if(!p||have==null||p.owns==null||p.bucks==null||p.bucks>=XFER_SPARE_COST||Math.min(left,have)<p.owns)return null;
+    return {can:Math.max(0,p.owns-1),bucks:p.bucks};
+}
+const xWord=(n,word)=>n===1||/s$/i.test(word)?word:word+'s';
+function modeSeg(s,i){
+    const b=(m,label)=>`<button type="button" data-slot-mode="${m}" data-idx="${i}" aria-pressed="${s.mode===m}">${label}</button>`;
+    return `<div class="modeSeg${s.mode?'':' unset'}" role="group" aria-label="What slot ${i+1} does">${b('clone','Cloning')}${b('transfer','Transferring')}</div>`;
+}
+function xferPanel(s,i){
+    const files=rsD().houseFiles,file=files.find(h=>normalized(h.name)===normalized(s.house));
+    const sent=xferSent(s),left=Math.max(0,s.count-sent);
+    const run=rsD().slots.find(x=>sameName(x.receiver,s.receiver)&&sameName(x.sender,s.sender));
+    const typeName=file?file.typeName||file.type:'';
+    const [cls,label]=!s.house||!s.count?['setup','Pick a house and how many']
+        :!file?['nofile','No house file']
+        :!typeName?['nofile','The house file has no house type']
+        :run?['run','Transferring']
+        :!left?['full','All sent']
+        :!s.sender||!s.receiver?['setup','Waiting for accounts']
+        :inGame(s.sender,'sender')&&inGame(s.receiver,'receiver')?['queue','Ready']:['idle','Waiting for the scripts'];
+    const pct=s.count?Math.min(100,sent/s.count*100):0;
+    const have=xferHave(s,file),maybe=xferMaybe(s,file);
+    // short: the sender's own count says it can't send what is left (also while it is sending);
+    // houses that wouldn't open may still be furnished, so they only make it "may run short"
+    const short=!!(typeName&&left>0&&have!=null&&have+maybe<left);
+    const unsure=!!(typeName&&left>0&&have!=null&&!short&&have<left);
+    const poor=typeName&&left>0?xferPoor(s,have==null?null:have+maybe,left):null;
+    const [pill,pillText]=cls==='run'?[cls,label]:short?['short','Not enough houses']:poor&&!poor.can?['short','Needs bucks']:[cls,label];
+    let note='';
+    // shown as soon as the slot has a sender (no receiver needed yet)
+    if(file&&typeName&&s.sender&&left>0){
+        const who=esc(nameOf(s.sender)),kind=n=>esc(xWord(n,typeName));
+        if(short)note=`<p class="xferWarn" role="status">${who} has ${have?'only '+num(have):'no'} furnished ${kind(have||2)}${maybe?` (and ${num(maybe)} that wouldn't open yet)`:''}, but ${num(left)} ${left===1?'is':'are'} still to send.</p>`;
+        else if(unsure)note=`<p class="xferNote">${who} has ${have?num(have):'no'} furnished ${kind(have||2)} for sure; ${num(maybe)} more wouldn't open yet, so it may run short of the ${num(left)} still to send.</p>`;
+        else if(have==null&&!run&&inGame(s.sender,'sender'))note=`<p class="xferNote">Checking ${who}'s houses…</p>`;
+        else if(have!=null)note=`<p class="xferNote">${who} has ${have?num(have):'no'} furnished ${kind(have||2)}.</p>`;
+        if(poor)note+=`<p class="xferWarn" role="status">${poor.can?who+' can send '+num(poor.can)+', then needs':who+' needs'} ${XFER_SPARE_COST} bucks for an empty Tiny Home to keep – the game won't trade its last house (it has ${num(poor.bucks)} bucks).</p>`;
+    }
+    // the house file only sets the type: other files of the same type send the very same houses
+    const twins=file&&typeName?files.filter(h=>h!==file&&(h.typeName||h.type)===typeName).map(h=>h.name):[];
+    if(twins.length)note+=`<p class="xferNote">${esc(twins.slice(0,3).join(', '))}${twins.length>3?` and ${num(twins.length-3)} more`:''} ${twins.length===1?`is also ${/^[aeiou]/i.test(typeName)?'an':'a'} ${esc(typeName)} file`:`are also ${esc(typeName)} files`} – picking ${twins.length===1?'it':'one of them'} sends the same houses.</p>`;
+    const extra=xferExtra(s);
+    if(extra&&s.receiver)note+=`<p class="xferWarn" role="status">${num(extra)} more ${extra===1?'house':'houses'} than asked went to ${esc(nameOf(s.receiver))} – a trade showed up late.</p>`;
+    const known=!!file,opts=[...files.map(h=>h.name),...(s.house&&!known?[s.house]:[])];
+    const typeOf=n=>{const f=files.find(h=>h.name===n);return f?f.typeName||f.type||'':null};
+    const optLabel=n=>{const t=typeOf(n);return esc(n)+(t===null?' (no file)':t?' · '+esc(t):' (no house type)')};
+    // a file with no house type can't be transferred (still shown when it is the slot's)
+    const optOff=n=>typeOf(n)===''&&normalized(n)!==normalized(s.house);
+    // a number that was refused (not saved) for this slot
+    const bad=plan.badCount&&plan.badCount.i===i&&normalized(plan.badCount.receiver||'')===normalized(s.receiver||'')?plan.badCount:null;
+    return `<div class="xfer" data-xfer="${i}">
+        <div class="orderInfo"><span class="rs-st ${pill}">${esc(pillText)}</span><span>${run?'Live sender · '+esc(run.sender):typeName?'Any furnished '+esc(typeName)+', any layout':''}</span></div>
+        <div class="rs-prog ${cls}" title="${sent} of ${s.count}"><i style="width:${pct}%"></i></div>
+        <div class="orderInfo orderDetail"><span>${s.count?num(sent)+' / '+num(s.count)+' sent':'Nothing sent yet'}</span><span>${s.count&&left?num(left)+' left':''}${sent&&!run?`${s.count&&left?' · ':''}<button type="button" class="xferReset" data-xfer-reset="${i}" title="Count the houses sent from 0 again">Start over</button>`:''}</span></div>
+        ${note}
+        <div class="rs-ctl"><div class="rs-ctl-s">
+            <select class="in xferHouse" data-x="house" aria-label="House file to transfer" title="${file&&typeName?'Sends furnished houses of type '+esc(typeName)+' (any furniture layout), picked by '+esc(file.name):file?esc(file.name):'The house file sets which house type is sent (any furnished house of that type)'}">
+                <button type="button"><selectedcontent></selectedcontent></button>
+                ${s.house?'':'<option value="" selected disabled>Pick a house…</option>'}
+                ${opts.map(n=>`<option value="${esc(n)}"${normalized(n)===normalized(s.house)?' selected':''}${optOff(n)?' disabled':''}>${optLabel(n)}</option>`).join('')}
+            </select>
+            <label class="in rs-num${bad?' bad':''}" title="How many houses to transfer in total"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off"
+                data-x="count" value="${bad?esc(bad.raw):(s.count||'')}" aria-label="Houses to transfer"${bad?` aria-invalid="true" aria-describedby="xferBad${i}" title="${esc(bad.why)}"`:''}><span>to send</span></label>
+        </div></div>
+        ${bad?`<p class="xferWarn" role="alert" id="xferBad${i}">${esc(bad.why)}</p>`:''}
+    </div>`;
+}
+function slotMarkup(s,i){
+    const run=rsD().slots.find(x=>sameName(x.receiver,s.receiver));
+    const live=run&&sameName(run.sender,s.sender);
+    const busy=rsD().slots.some(x=>sameName(x.sender,s.sender)||sameName(x.receiver,s.sender)||sameName(x.sender,s.receiver));
+    const status=live?'Live pair':run||busy?'Different live pair':s.receiver&&s.sender?(!s.mode?'Pick what it does':inGame(s.sender,'sender')&&inGame(s.receiver,'receiver')?'Roles set in game':'Waiting for the scripts'):'Open';
+    const receiver=enrolled(s.receiver);
+    return `<section class="pairSlot"><div class="slotTop"><h3>Slot ${String(i+1).padStart(2,'0')}</h3><span class="slotTag ${live?'live':run||busy?'mismatch':''}"${status==='Roles set in game'?' title="Both scripts have read their roles. They pair once both run on the same PC, in the same server."':''}>${status}</span>
+    <button class="deleteSlot" type="button" aria-label="Remove slot ${i+1}" data-drop-slot="${i}" title="Remove slot">${trashIcon}</button></div>
+    <div class="pairRoles">${zone(s,i,'sender')}<i>${glyph('arrow',17)}</i>${zone(s,i,'receiver')}</div>
+    ${modeSeg(s,i)}
+    <div class="orderMount" data-mount="${i}">${s.mode==='transfer'?xferPanel(s,i)
+        :!s.mode?'<div class="orderEmpty">Pick what this slot does: clone houses from a house file, or transfer furnished houses the sender already has.</div>'
+        :receiver?'':`<div class="orderEmpty">${s.receiver?'Waiting for its script to check in as a receiver (within about 45 seconds once it runs).':'Assign a receiver to set up an order.'}</div>`}</div></section>`;
+}
+const trashIcon='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3m4 0-1 15H6L5 6m5 4v7m4-7v7"/></svg>';
+function paintPlan(){
+    if(!plan.ready)return;
+    showPool();
+    $('slotN').textContent=plan.slots.length;
+    const receivers=rsD().receivers.filter(validReceiver);
+    const stamp=JSON.stringify([plan.badCount||0,plan.slots,plan.focus,receivers.map(r=>[r.name,r.house,r.want,rsAgain(r)]),rsD().slots.map(s=>[s.sender,s.receiver]),rsD().houseFiles.map(h=>h.name),
+        plan.slots.map(s=>[inGame(s.sender,'sender'),inGame(s.receiver,'receiver')]),rsD().xfers.map(x=>[x.sender,x.receiver,x.house,x.count,x.sent,x.extra]),
+        plan.slots.map(s=>{const p=s.mode==='transfer'&&rsD().present.find(p=>normalized(p.name)===s.sender);return p?[p.role,p.owns,p.bucks]:0}),
+        rsD().houseFiles.map(h=>h.typeName),plan.slots.map(s=>{if(s.mode!=='transfer')return 0;const f=rsD().houseFiles.find(h=>normalized(h.name)===normalized(s.house));return [xferHave(s,f),xferMaybe(s,f)]})]);
+    const rows=[...$('rsAccts').querySelectorAll('[data-rs-acct]')];
+    const inBox=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.x&&$('slotGrid').contains(document.activeElement);
+    if(stamp!==plan.stamp&&inBox&&!RS.saved){plan.later=true}
+    else if(stamp!==plan.stamp||RS.saved){
+        plan.later=false;
+        const reusable=new Map(rows.map(row=>[normalized(row.dataset.rsAcct),row]));
+        const current=document.activeElement,focused=$('rsAccts').contains(current);
+        // a transfer box being typed in keeps what is typed
+        const draft=current&&current.dataset&&current.dataset.x&&$('slotGrid').contains(current)
+            ?{i:current.closest('[data-xfer]').dataset.xfer,x:current.dataset.x,v:current.value}:null;
+        $('slotGrid').innerHTML=plan.slots.map(slotMarkup).join('')||'<div class="noPool">Add a slot to start arranging accounts.</div>';
+        if(draft){
+            const el=$('slotGrid').querySelector(`[data-xfer="${draft.i}"] [data-x="${draft.x}"]`);
+            if(el){el.value=draft.v;el.focus({preventScroll:true})}
+        }
+        $('otherRows').replaceChildren();
+        let other=0;
+        for(const r of receivers){
+            const key=normalized(r.name),loc=locate(key),inside=loc&&loc.k==='receiver';
+            // a slot that transfers (or isn't set yet) has no clone order; the order stays saved for later
+            if(inside&&plan.slots[loc.i].mode!=='clone')continue;
+            const mount=inside?$('slotGrid').querySelector('[data-mount="'+loc.i+'"]'):document.createElement('section');
+            if(!inside){other++;mount.className='otherOrder';mount.innerHTML=`<h3>${esc(r.name)}</h3>`;$('otherRows').append(mount)}
+            const old=reusable.get(key);
+            const signature=JSON.stringify([r.house,r.want,rsAgain(r),rsD().houseFiles.map(h=>h.name)]);
+            if(old&&(old.signature===signature||old.rsBusy||old.querySelector('[data-f=house]').value!==old.dataset.initialHouse||old.querySelector('[data-f=want]').value!==old.dataset.initialWant)){
+                mount.append(old);rsRedrawTop(old,r);
+            }else{
+                mount.insertAdjacentHTML('beforeend',rsAcctRow(r));
+                const row=mount.lastElementChild;
+                row.signature=signature; row.dataset.initialHouse=r.house||'';row.dataset.initialWant=String(r.want??'');
+            }
+        }
+        $('moreOrders').hidden=!other;
+        $('moreTitle').textContent='Orders off the board · '+other;
+        if(focused&&current.isConnected)current.focus({preventScroll:true});
+        plan.stamp=stamp;RS.saved=null;
+    }else{
+        for(const row of rows){const r=registered(row.dataset.rsAcct);if(r)rsRedrawTop(row,r)}
+    }
+    $('slotGrid').classList.toggle('picking',!!plan.pick);
+    $('pool').classList.toggle('selecting',!!plan.focus);
+}
+function pickPerson(id){
+    if(!plan.active.has(id))return;
+    if(plan.focus)return put(id,plan.focus.i,plan.focus.k);
+    if(plan.pick===id)clearChoice();
+    else{plan.pick=id;hint('Select a sender or receiver position for '+plan.active.get(id).name+'.')}
+    paintPlan();
+}
+$('poolQ').oninput=showPool;
+$('rsMain').addEventListener('click',async e=>{
+    const b=e.target.closest('button');
+    if(!b||!plan.ready)return;
+    const d=b.dataset;
+    if(d.person)return pickPerson(d.person);
+    if(d.slotMode!==undefined){
+        const i=+d.idx,s=plan.slots[i],m=d.slotMode;
+        if(!s||s.mode===m||!['clone','transfer'].includes(m))return;
+        if(!change(next=>{next[i].mode=m}))paintPlan();
+        return;
+    }
+    if(d.xferReset!==undefined){
+        const i=+d.xferReset,s=plan.slots[i];
+        if(!s||!s.receiver)return;
+        const sent=xferSent(s);
+        if(!confirm('Slot '+(i+1)+' has sent '+sent+' of '+s.count+' houses. Start over and send '+s.count+' again from 0?'))return;
+        const mine=session;b.disabled=true;
+        const result=await post('/api/restock/xfer/reset',{sender:s.sender?nameOf(s.sender):'',receiver:nameOf(s.receiver)});
+        b.disabled=false;
+        if(result.kind==='conflict'){if(mine===session)hint(result.body.error||'That slot is transferring right now.');return}
+        if(rsAnswer(result,mine)){renderRestock();hint('Slot '+(i+1)+' counts from 0 again.')}
+        else if(mine===session)hint(RS.err);
+        return;
+    }
+    if(d.role){
+        if(plan.pick)return put(plan.pick,+d.slot,d.role);
+        if(plan.focus?.i===+d.slot&&plan.focus?.k===d.role)clearChoice();
+        else{
+            plan.focus={i:+d.slot,k:d.role};
+            hint('Select an account above for slot '+(+d.slot+1)+' · '+d.role+'.');
+            $('pool').scrollIntoView({block:'nearest'});
+        }
+        return paintPlan();
+    }
+    if(b.id==='oldToggle'){plan.old=!plan.old;return showPool()}
+    if(b.id==='cancelPick'){clearChoice();return paintPlan()}
+    if(d.retire){
+        const name=d.retire, r=registered(name);
+        if(!r||validReceiver(r)||isRunning(name)||locate(normalized(name))?.k==='sender'||!confirm('Remove '+name+' from restocking? This stops its order and releases any sender. Its inventory stays intact.'+xferLossNote(name)))return;
+        const mine=session;b.disabled=true;
+        const result=await post('/api/restock/remove',{name});
+        b.disabled=false;
+        if(rsAnswer(result,mine)){renderRestock();hint('Removed '+name+' from restocking.')}
+        else if(mine===session)hint(RS.err);
+        return;
+    }
+    if(b.id==='addSlot'){
+        if(plan.slots.length>=RS_MAX_SLOTS)return hint('The board holds at most '+RS_MAX_SLOTS+' slots.');
+        change(next=>{next.push(slotBlank())});
+        $('addSlot').disabled=plan.slots.length>=RS_MAX_SLOTS;
+        $('slotGrid').lastElementChild?.scrollIntoView({block:'nearest'});
+    }
+    else if(d.dropSlot!==undefined){if(!change(next=>{next.splice(+d.dropSlot,1)}))paintPlan()}
+    else if(d.clearRole){if(!change(next=>{next[+d.idx][d.clearRole]=''}))paintPlan()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(plan.pick||plan.focus)){clearChoice();paintPlan()}});
+// The house and the number of a transfer slot are saved as soon as they are changed.
+// Changing either one starts the count of houses sent again from 0 (change() asks first).
+$('slotGrid').addEventListener('change',e=>{
+    const el=e.target.closest('[data-x]'),box=el&&el.closest('[data-xfer]');
+    if(!box||!plan.ready)return;
+    const i=+box.dataset.xfer,s=plan.slots[i],f=el.dataset.x;
+    if(!s||!['house','count'].includes(f))return;
+    let v=el.value;
+    if(f==='count'){
+        const raw=v.trim();
+        if(raw===''||!/^\d+$/.test(raw)||+raw<1||+raw>XFER_MAX){
+            plan.badCount={i,receiver:s.receiver,raw:el.value,why:'Not saved: houses to send must be a whole number from 1 to '+XFER_MAX+'.'+(s.count?' It stays at '+s.count+'.':'')};
+            el.closest('.in').classList.add('bad');
+            paintPlan();
+            return;
+        }
+        v=+raw;
+    }
+    if(f==='count')plan.badCount=null;
+    el.closest('.in')?.classList.remove('bad');
+    if((f==='house'?normalized(s.house)===normalized(v):s.count===v))return;
+    // change() asks first if this counts the houses sent from 0 again
+    if(!change(next=>{next[i][f]=v})){el.value=f==='house'?s.house:String(s.count||'');paintPlan()}
+});
+$('slotGrid').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.x==='count')e.target.blur()});
+$('slotGrid').addEventListener('focusout',()=>{if(plan.later)setTimeout(paintPlan,0)});
+$('slotGrid').addEventListener('input',e=>{
+    if(!e.target.dataset||!e.target.dataset.x)return;
+    e.target.closest('.in')?.classList.remove('bad');
+    if(e.target.dataset.x==='count'&&plan.badCount){
+        // typing again clears the "not saved" message
+        plan.badCount=null;
+        e.target.removeAttribute('aria-invalid');e.target.removeAttribute('aria-describedby');e.target.removeAttribute('title');
+        e.target.closest('[data-xfer]')?.querySelector('[role=alert]')?.remove();
+    }
+});
+function stopDrag(){
+    plan.drag='';
+    $('rsMain').querySelectorAll('.overTarget').forEach(n=>n.classList.remove('overTarget'));
+    $('rsMain').classList.remove('dragging');
+}
+$('rsMain').addEventListener('dragstart',e=>{
+    const b=e.target.closest('[data-person],[data-move]');
+    if(!b)return;
+    clearChoice();plan.drag=b.dataset.person||b.dataset.move;
+    e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','Prism slot');
+    $('rsMain').classList.add('dragging');
+});
+$('rsMain').addEventListener('dragover',e=>{
+    const el=e.target.closest('[data-role],#pool');
+    if(!plan.drag||!el)return;
+    e.preventDefault();e.dataTransfer.dropEffect='move';
+    el.classList.add('overTarget');
+});
+$('rsMain').addEventListener('dragleave',e=>{
+    const el=e.target.closest('[data-role],#pool');
+    if(el&&!el.contains(e.relatedTarget))el.classList.remove('overTarget');
+});
+$('rsMain').addEventListener('drop',e=>{
+    const el=e.target.closest('[data-role],#pool'),id=plan.drag;
+    if(!id||!el)return;
+    e.preventDefault();stopDrag();
+    if(el.id==='pool'){
+        const pos=locate(id);
+        if(!pos||!change(next=>{next[pos.i][pos.k]=''}))paintPlan();
+    }else put(id,+el.dataset.slot,el.dataset.role);
+});
+document.addEventListener('dragend',()=>{if(plan.drag){stopDrag();paintPlan()}});
 
 function rsAcctRow(r) {
     const [cls] = rsState(r), full = cls === "full", saved = RS.saved === r.name;
@@ -3029,40 +4339,11 @@ function rsAcctRow(r) {
                     data-f="want" value="${r.want ?? ""}" placeholder="10" aria-label="Houses wanted"><span>wanted</span></label>
             </div>
             <div class="rs-btns">
-                <button type="button" class="rs-rm" data-rs-rm${full ? "" : " hidden"}>Remove</button>
+                <button type="button" class="rs-rm" title="Remove receiver registration and stop its order" data-rs-rm ${isRunning(r.name)?"hidden":""}>Remove receiver</button>
                 <button type="button" class="rs-save${saved ? " saved" : ""}" data-rs-save${saved || !full ? " disabled" : ""}>${saved ? "Saved ✓" : full ? "Restock again" : "Save"}</button>
             </div>
         </div>
     </div>`;
-}
-
-// What the cards are built from; when it changes (a receiver came or went, a setup or
-// the house list changed, an order filled up) the cards are rebuilt, otherwise only their tops are patched.
-const rsCardsKey = () => JSON.stringify([rsD().receivers.map(r => [r.name, r.house, r.want, rsAgain(r)]), rsD().houseFiles.map(h => h.name)]);
-
-function renderRsAccts() {
-    const all = rsD().receivers;
-    const list = all.map(r => [r, rsState(r)[0]])
-        .sort(([a, x], [b, y]) => RS_ORDER[x] - RS_ORDER[y] || (x === "setup" ? b.firstSeen - a.firstSeen : a.name.localeCompare(b.name)))
-        .map(([r]) => r);
-    $("rsAccts").innerHTML = list.length ? `<div class="rs-grid">${list.map(rsAcctRow).join("")}</div>`
-        : rsNone(RS.at ? "No receiver has run the script yet. Execute it on a receiver account and it shows up here."
-                       : RS.err ? "Couldn't load the restocks." : "Loading…");
-    RS.key = rsCardsKey();
-    RS.saved = null;
-}
-// The counts in the card header.
-function renderRsHead() {
-    const all = rsD().receivers;
-    const setup = all.filter(r => !r.house || !r.want).length;
-    $("rsAcctN").textContent = all.length;
-    $("rsSetupN").hidden = !setup;
-    $("rsSetupN").textContent = `${setup} need${setup === 1 ? "s" : ""} setup`;
-    // a sender that ran the script and found no receiver waiting
-    const free = rsD().waitingSenders;
-    $("rsFreeS").hidden = !free.length;
-    $("rsFreeS").textContent = `${free.length} sender${rsS(free.length)} free`;
-    $("rsFreeS").title = free.map(x => `${x.name}: ${rsN(x.bucks)} bucks${x.canBuild.length ? `, can build ${x.canBuild.join(", ")}` : ""}`).join("\n");
 }
 
 const rsField = (el, f) => el.querySelector(`[data-f="${f}"]`);
@@ -3070,7 +4351,7 @@ const rsDraft = el => ({ house: rsField(el, "house").value, want: Number(rsField
 function rsRedrawTop(el, r) {
     const top = el.querySelector("[data-rs-top]"), html = rsTop(r, rsDraft(el));
     if (top.rsHtml !== html) top.innerHTML = top.rsHtml = html;
-    el.querySelector("[data-rs-rm]").hidden = !rsAgain(r);
+    el.querySelector("[data-rs-rm]").hidden = isRunning(r.name) || locate(normalized(r.name))?.k === "sender";
     rsSaveBtn(el, r);
 }
 // Save lights up for a changed setup, and on a stocked card to order the same again.
@@ -3081,21 +4362,8 @@ function rsSaveBtn(row, r) {
     btn.disabled = !rsDirty(row, r) && !again;
     btn.textContent = again ? "Restock again" : "Save";
 }
-// Redraws only the card tops, so a half-typed setup in the boxes isn't wiped.
-function rsPatchAccts() {
-    document.querySelectorAll("#rsAccts [data-rs-acct]").forEach(el => {
-        const r = rsAcct(el.dataset.rsAcct);
-        if (r) rsRedrawTop(el, r);
-    });
-}
 const rsDirty = (row, r) => rsField(row, "house").value !== (r.house || "")
     || rsField(row, "want").value.trim() !== (r.want == null ? "" : String(r.want));
-// Someone is typing in a card: a poll mustn't rebuild them.
-const rsEditing = () => [...document.querySelectorAll("#rsAccts [data-rs-acct]")].some(row => {
-    const r = rsAcct(row.dataset.rsAcct);
-    return row.contains(document.activeElement) || (r && rsDirty(row, r));
-});
-
 async function rsSave(row, typed) {
     const r = rsAcct(row.dataset.rsAcct), btn = row.querySelector("[data-rs-save]");
     if (!r || row.rsBusy) return;
@@ -3122,6 +4390,7 @@ async function rsSave(row, typed) {
         btn.title = RS.err;
         return;
     }
+    row.remove();
     RS.saved = r.name;
     renderRestock(true);
 }
@@ -3138,13 +4407,19 @@ function rsArm(btn, label) {
 }
 
 // ── finished restocks ────────────────────────────────────────────────────────
-// A sender stays with the receiver it filled until that receiver is removed here, then
-// its script moves on to the next receiver it can pay for.
+// A sender stays marked as having filled its receiver until that receiver is removed here
+// or the board pairs it differently; the slot board alone says what it does next.
 const rsStocked = name => rsD().stocked.find(x => x.receiver === name);
 // Remove (asks once): the receiver leaves the list, its script stops, its sender moves on.
 async function rsRemove(row, btn) {
-    if (!rsArm(btn, "Sure?")) return;
+    if (isRunning(row.dataset.rsAcct) || locate(normalized(row.dataset.rsAcct))?.k === "sender" || !rsArm(btn, "Confirm removal")) return;
     clearTimeout(btn.rsT);
+    const lost = xferLossNote(row.dataset.rsAcct);
+    if (lost && !confirm("Remove " + row.dataset.rsAcct + " from restocking?" + lost)) {
+        btn.classList.remove("armed");
+        btn.textContent = "Remove receiver";
+        return;
+    }
     btn.disabled = true;
     btn.textContent = "Removing…";
     const mine = session;
@@ -3152,7 +4427,7 @@ async function rsRemove(row, btn) {
     if (mine !== session || !btn.isConnected) return;
     btn.classList.remove("armed");
     btn.disabled = false;
-    btn.textContent = "Remove";
+    btn.textContent = "Remove receiver";
     btn.title = RS.err;
 }
 
@@ -3161,6 +4436,19 @@ async function rsRemove(row, btn) {
 const rsSize = b => b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`;
 const rsHouse = name => name ? rsD().houseFiles.find(h => h.name.toLowerCase() === String(name).toLowerCase()) : undefined;
 const rsHouseUse = name => rsD().receivers.filter(r => r.house === name).length;
+// transfer slots on the saved board that send houses of this file
+const rsHouseXferUse = name => ((rsD().plan || {}).slots || []).filter(s => s.mode === "transfer" && String(s.house || "").toLowerCase() === String(name).toLowerCase()).length;
+// Replacing a file with one of another house type starts its transfers again: what is lost.
+// the game's house name for a building_type (any key, model or name of it), as the worker sees it
+const rsTypeName = t => { const k = String(t || "").trim().toLowerCase(); return (rsD().houseTypeNames || {})[k] || k; };
+// the house type as the game writes it ("Tiny Home"), for showing
+const rsTypeLabel = t => { const k = String(t || "").trim().toLowerCase(); return (rsD().houseTypeLabels || {})[k] || String(t || ""); };
+function rsTypeLoss(name, type) {
+    const old = rsHouse(name);
+    if (!old || rsTypeName(old.type) === rsTypeName(type)) return "";
+    const hit = (rsD().xfers || []).filter(x => String(x.house).toLowerCase() === old.name.toLowerCase() && x.sent > 0);
+    return hit.length ? `It is another house type, so the transfer${rsS(hit.length)} using it (${hit.map(x => `${esc(x.receiver)} ${x.sent}/${x.count}`).join(", ")}) go back to 0 and send the full count again.` : "";
+}
 // "mermaid (2).lua" → "mermaid 2"
 const rsFileName = f => f.replace(/\.(lua|json|txt)$/i, "").replace(/[^A-Za-z0-9_ -]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
 const RS_MAX_FILE = 1.9e6;
@@ -3243,11 +4531,12 @@ function rsHouseCheck() {
     if (RH.busy) return;
     if (!p) return rsHInfo("");
     if (p.error) return rsHInfo(p.error, "bad");
-    const what = `<b>${rsN(p.items)}</b> items · <b>${p.kinds}</b> kinds · ${p.rooms} room${rsS(p.rooms)}${p.type ? ` · <span class="house">${esc(p.type)}</span>` : ""} · ${rsSize(p.bytes)}`;
+    const what = `<b>${rsN(p.items)}</b> items · <b>${p.kinds}</b> kinds · ${p.rooms} room${rsS(p.rooms)}${p.type ? ` · <span class="house" title="${esc(p.type)}">${esc(rsTypeLabel(p.type))}</span>` : ""} · ${rsSize(p.bytes)}`;
     if (!name) return rsHInfo(`${what}<br>Give it a name.`);
     if (!RE_HOUSE.test(name)) return rsHInfo(`${what}<br><span class="bad">The name can only have letters, numbers, spaces, - and _.</span>`);
     btn.disabled = false;
-    rsHInfo(old ? `${what}<br>Replaces the <b>${esc(old.name)}</b> file${use ? `, used by ${use} receiver${rsS(use)}` : ""}.` : what);
+    const loss = old ? rsTypeLoss(name, p.type) : "";
+    rsHInfo(old ? `${what}<br>Replaces the <b>${esc(old.name)}</b> file${use ? `, used by ${use} receiver${rsS(use)}` : ""}.${loss ? `<br><span class="bad">${loss}</span>` : ""}` : what);
 }
 function rsHouseText() {
     clearTimeout(RH.timer);
@@ -3281,7 +4570,8 @@ async function rsHouseAdd() {
     clearTimeout(RH.timer);
     const p = RH.parsed = rsParseHouse(text);
     if (!p || p.error || !RE_HOUSE.test(name)) return rsHouseCheck();
-    const replaced = !!rsHouse(name);
+    const replaced = !!rsHouse(name), loss = rsTypeLoss(name, p.type);
+    if (loss && !confirm(`Replace ${name}? ${loss.replace(/<[^>]*>/g, "")}`)) return rsHouseCheck();
     RH.busy = true;
     rsHouseCheck();
     const mine = session;
@@ -3309,6 +4599,9 @@ async function rsHouseFiles(files) {
         return rsHouseCheck();
     }
     const added = [], skipped = [], mine = session;
+    const losses = [];
+    for (const f of files) { const p = rsParseHouse(await f.text()); if (p && !p.error) { const l = rsTypeLoss(rsFileName(f.name), p.type); if (l) losses.push(`${rsFileName(f.name)}: ${l.replace(/<[^>]*>/g, "")}`); } }
+    if (losses.length && !confirm(`Some files replace a house of another type.\n${losses.join("\n")}\nUpload them anyway?`)) return;
     RH.busy = true;
     rsHouseCheck();
     for (const f of files) {
@@ -3337,17 +4630,17 @@ function renderRsHouses() {
     const html = missing.map(h => { const n = rsHouseUse(h);
             return `<div class="rs-note bad rs-hmiss">No file for <b>${esc(h)}</b>, picked for ${n} receiver${rsS(n)}. Add it here or ${n === 1 ? "it" : "they"} can't be restocked.</div>`; }).join("")
         + (list.length ? list.map(h => {
-            const use = rsHouseUse(h.name);
-            return `<div class="rs-hc${use ? "" : " unused"}" data-rs-house="${esc(h.name)}">
-                <div class="rs-hc-top"><h3 title="${esc(h.name)}">${esc(h.name)}</h3>${h.type ? `<span class="house">${esc(h.type)}</span>` : ""}
+            const use = rsHouseUse(h.name), xuse = rsHouseXferUse(h.name);
+            const used = [use ? `<b>${use}</b> receiver${rsS(use)}` : "", xuse ? `<b>${xuse}</b> transfer slot${rsS(xuse)}` : ""].filter(Boolean).join(" and ");
+            return `<div class="rs-hc${use || xuse ? "" : " unused"}" data-rs-house="${esc(h.name)}">
+                <div class="rs-hc-top"><h3 title="${esc(h.name)}">${esc(h.name)}</h3>${h.type ? `<span class="house" title="${esc(h.type)}">${esc(rsTypeLabel(h.type))}</span>` : ""}
                     <button type="button" class="rs-x" data-rs-hrm title="Delete this house file">✕</button></div>
                 <div class="rs-hc-cost" title="What one clone took the sender, measured from its bucks before and after">${h.cost
                     ? `~${rsBucks(h.cost)} a house`
                     : "Cost not known yet, the first clone measures it"}</div>
                 <div class="rs-hc-nums"><span><b>${rsN(h.items)}</b> items</span><span><b>${h.kinds}</b> kinds</span><span><b>${h.rooms}</b> room${rsS(h.rooms)}</span><span>${rsSize(h.bytes)}</span></div>
-                <div class="rs-tags" title="Most used furniture">${h.top.map(([id, n]) => `<span>${esc(id)} <i>×${n}</i></span>`).join("")}</div>
                 ${h.music ? `<div class="rs-hc-music">♪ ${esc(h.music)}</div>` : ""}
-                <div class="rs-hc-foot"><span>${use ? `used by <b>${use}</b> receiver${rsS(use)}` : "not used yet"} · added <span title="${esc(exact(h.added))}">${ago(Date.now() - h.added)}</span></span>
+                <div class="rs-hc-foot"><span>${used ? `used by ${used}` : "not used yet"} · added <span title="${esc(exact(h.added))}">${ago(Date.now() - h.added)}</span></span>
                     <button type="button" class="btn small" data-rs-hdl>Download</button></div>
             </div>`;
         }).join("") : rsNone(RS.at ? "No house files yet. Paste one above." : RS.err ? "Couldn't load the house files." : "Loading…"));
@@ -3359,6 +4652,16 @@ function renderRsHouses() {
 async function rsHouseRemove(card, btn) {
     if (!rsArm(btn, "Delete?")) return;
     clearTimeout(btn.rsT);
+    const name = card.dataset.rsHouse, xuse = rsHouseXferUse(name);
+    if (xuse) {
+        const hit = (rsD().xfers || []).filter(x => String(x.house).toLowerCase() === String(name).toLowerCase() && x.sent > 0);
+        const lost = hit.length ? ` Their progress (${hit.map(x => `${x.receiver} ${x.sent}/${x.count}`).join(", ")}) goes back to 0, so the full count is sent again if it is added back.` : "";
+        if (!confirm(`${xuse} transfer slot${xuse === 1 ? " uses" : "s use"} ${name}. ${xuse === 1 ? "It stops" : "They stop"} until a house file with that name is added again.${lost} Delete it?`)) {
+            btn.classList.remove("armed");
+            btn.textContent = "✕";
+            return;
+        }
+    }
     btn.disabled = true;
     const mine = session;
     if (rsAnswer(await post("/api/restock/house/delete", { name: card.dataset.rsHouse }), mine)) return renderRestock(true);
@@ -3402,48 +4705,19 @@ function rsPage(p) {
     });
 }
 
-// Everything that stopped a restock. "Out of bucks" isn't an error in the script (the
-// receiver re-queues), but it's still a restock that didn't finish, so it's listed too.
-function rsFailures() {
-    const D = rsD();
-    return [...D.failed, ...D.partial.map(x => ({ id: x.id, sender: x.sender, receiver: x.receiver, house: x.house, stage: "out of bucks",
-            before: x.before, after: x.stoppedAt,
-            error: `Sender ran out of bucks${x.moneyLeft != null ? ` (${rsN(x.moneyLeft)} left)` : ""}. ${x.receiver} went back in the queue for the other ${x.needed} house${rsS(x.needed)}.`, finish: x.finish }))]
-        .sort((a, b) => b.finish - a.finish);
-}
-
-// full: rebuild the receiver cards too (opening the tab, a save). A poll rebuilds them
-// only when the list itself changed and nobody is typing in one; otherwise it patches the tops.
-function renderRestock(full) {
+function renderRestock() {
     const D = rsD();
     rsSync();
-    renderRsHead();
     renderRsHouses();
-    if (full || (RS.key !== rsCardsKey() && !rsEditing()) || !$("rsAccts").firstElementChild) renderRsAccts(); else rsPatchAccts();
-    const fails = rsFailures();
+    syncPlan();
     const day = Date.now() - 24 * 3600e3;
     const housesToday = D.traded.filter(x => x.finish > day).reduce((a, x) => a + x.after - x.before, 0)
         + D.slots.reduce((a, x) => a + x.final - x.start, 0)
         + D.partial.filter(x => x.finish > day).reduce((a, x) => a + x.stoppedAt - x.before, 0);
     $("rsStats").innerHTML = [
-        [D.slots.length, "Restocking now"],
-        [D.waitingReceivers.length, "Waiting for a sender"],
-        [rsN(Math.max(0, housesToday)), "Houses traded · 24h"],
-        [fails.length, "Failed", fails.length ? "out" : ""],
-    ].map(([v, l, cls]) => `<div class="stat"><span>${l}</span><b class="${cls || ""}">${v}</b></div>`).join("");
-
-    $("rsFailN").textContent = fails.length;
-    $("rsFail").innerHTML = fails.length ? fails.map(x => `<div class="rs-fail">
-            <div class="rs-fail-top">
-                <span class="rs-id">${x.id ? "#" + x.id : "setup"}</span>
-                <span>${rsPair(x.sender, x.receiver)}</span>
-                ${x.house ? `<span class="house">${esc(x.house)}</span>` : ""}
-                ${x.stage ? `<span class="rs-stage" title="Where the script was when it stopped">stage: ${esc(x.stage)}</span>` : ""}
-                <span class="rs-time" title="${esc(exact(x.finish))}">${ago(Date.now() - x.finish)}</span>
-            </div>
-            <pre>${esc(x.error)}</pre>
-            ${x.before != null ? `<div class="rs-fail-meta"><span>Houses before <b>${x.before}</b></span><span>Houses after <b>${x.after ?? "?"}</b></span></div>` : ""}
-        </div>`).join("") : rsNone(RS.at ? "Nothing has failed." : "-");
+        [D.slots.length,"Restocking now"],[D.waitingReceivers.length,"Waiting for a sender"],
+        [D.waitingSenders.length,"Free senders"], [rsN(Math.max(0,housesToday)),"Houses traded · 24h"]
+    ].map(([v,l])=>`<span><b>${v}</b> ${l}</span>`).join("");
 }
 
 $("rsView").addEventListener("click", e => {
@@ -3493,11 +4767,235 @@ $("rsAccts").addEventListener("keydown", e => {
     if (row) rsSave(row, true);
 });
 
-// Running timers tick every second without redrawing the page.
-setInterval(() => {
-    if ($("rsView").hidden) return;
-    document.querySelectorAll("[data-rs-since]").forEach(el => { el.textContent = rsDur(Date.now() - Number(el.dataset.rsSince)); });
-}, 1000);
 </script>
-</body>
+<script>
+ const symbolSet={"home":"M3 10.5 12 3l9 7.5M5 9v11h14V9M10 20v-6h4v6","dash":"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z","act":"M2 12h5l3-9 4.5 18 3-9H22","search":"M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6","down":"M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5","arrow":"M4 12h16m-6-6 6 6-6 6","next":"M10 6l6 6-6 6","prev":"M14 6l-6 6 6 6","cash":"M12 2v20M17 6.5Q16 5 12 5C5 5 5 11 12 12s7 7 0 7q-4 0-5.5-2","users":"M15 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M3 21v-2q0-5 8-5t8 5v2M19 4q5 3 0 6M21 15q2 1 2 5","box":"M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 5l9 5","paw":"M6 17c0-2 2-3 3-5s5-2 6 0 3 3 3 5q0 4-4 3l-2-.5-2 .5q-4 1-4-3M5 10a1.7 2 0 1 1-3.4 0 1.7 2 0 1 1 3.4 0M10 5.5a1.7 2 0 1 1-3.4 0 1.7 2 0 1 1 3.4 0M17.4 5.5a1.7 2 0 1 1-3.4 0 1.7 2 0 1 1 3.4 0M22.4 10a1.7 2 0 1 1-3.4 0 1.7 2 0 1 1 3.4 0","layers":"M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5","lock":"M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 15v2","calendar":"M3 5h18v16H3zM3 10h18M8 3v4M16 3v4","eye":"M2 12Q12 -3 22 12 12 27 2 12M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0"};
+ // Read-only views over the current dashboard response.
+const glyph=(k,n=18)=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${symbolSet[k]}"/></svg>`;
+const num=n=>n.toLocaleString("en-US");
+const totalOf=(rows,k)=>rows.reduce((s,r)=>s+r[k],0);
+const low=a=>a.houses!==null&&a.houses<=1;
+const level=a=>freshness(Date.now()-a.seenAt);
+const colors=['var(--accent)','var(--jade)','var(--gold)','var(--rose)','var(--sky)'];
+let measure='value',pageNo=0,chartPage=0,points=[],lastGroups='',lastGraph='',lastMix='';
+function resetBoard(){
+    for(const id of ['lookup','scope','health','q']) $(id).value='';
+    $('scope').innerHTML=''; $('order').selectedIndex=0;
+    for(const id of ['numbers','mix','chart','log','latest','actCount','lead']) if($(id)) $(id).replaceChildren();
+    measure='value'; pageNo=chartPage=0; points=[]; lastGroups=lastGraph=lastMix='';
+    state.group='all'; state.q=''; $('pw').type='password'; $('reveal').setAttribute('aria-pressed','false'); $('reveal').setAttribute('aria-label','Show password');
+    $('conn').removeAttribute('title');
+}
+function selected(){
+    const term=$('lookup').value.trim().toLowerCase(), group=$('scope').value;
+    return ACCOUNTS.filter(a=>(!group||a.group===group)&&(!term||[a.username,a.house].some(s=>s.toLowerCase().includes(term))));
+}
+function logRows(){
+    const status=$('health').value, key=$('order').value;
+    return selected().filter(a=>!status||(status==='low'?low(a):level(a)===status)).sort((a,b)=>key==='username'?ci(a.username,b.username):b[key]-a[key]||ci(a.username,b.username));
+}
+const byName=(a,b)=>ci(a.username,b.username);
+const emptyNote=()=>`<div class="blank">${ACCOUNTS.length?'No matching accounts. <button data-clear>Clear filters</button>':'Waiting for the first inventory report.'}</div>`;
+function curve(pts){
+    let d='M'+pts[0];
+    for(let i=1;i<pts.length;i++){
+        const [x,y]=pts[i], [u,v]=pts[i-1], w=(x-u)*.44;
+        d+=` C${u+w} ${v} ${x-w} ${y} ${x} ${y}`;
+    }
+    return d;
+}
+function spark(rows,k){
+    if(rows.length<2)return '';
+    const values=rows.slice(0,40).map(a=>a[k]||0);
+    const max=Math.max(...values)||1;
+    const d=curve(values.map((v,i)=>[100*i/(values.length-1),32-29*v/max]));
+    return `<svg class="spark" aria-hidden="true" viewBox="0 0 100 36" preserveAspectRatio="none"><defs><linearGradient id="sp${k}" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".28"/><stop offset="1" stop-color="currentColor" stop-opacity=".01"/></linearGradient></defs>
+    <path d="${d} V36H0Z" fill="url(#sp${k})"/><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function renderNumbers(rows){
+    const live=rows.filter(a=>level(a)==='live').length;
+    const value=usd(totalOf(rows,'value')),count=totalOf(rows,'total'),pets=totalOf(rows,'pets');
+    const cards=[
+        ['cash','Total value',value,'value',colors[0]],
+        ['users','Online accounts',num(live)+`<small> / ${num(rows.length)}</small>`,'houses',colors[1]],
+        ['box','Total items',num(count),'total',colors[2]],
+        ['paw','Total pets',num(pets),'pets',colors[3]]
+    ];
+    if(STYLE){
+        cards.shift();
+        $('lead').innerHTML=`<span>Total inventory value</span><strong>${value}</strong><button data-jump="inv">View inventory ${glyph('arrow',15)}</button>`;
+    }
+    $('numbers').innerHTML=cards.map(([icon,name,value,key,color])=>{
+        const online=key==='houses', ratio=rows.length?Math.round(live/rows.length*100):0;
+        return `<article class="kpi" style="--tone:${color}"><div><i>${glyph(icon,19)}</i>${name}</div><strong>${value}</strong>
+        ${online?`<div class="coverage" title="${ratio}% checked in during the last ten minutes"><b style="width:${ratio}%"></b></div>`:`<div class="trace" title="${name} by account, in name order (up to 40)">${spark(rows,key)}</div>`}</article>`;
+    }).join('');
+}
+function drawChart(all){
+    const size=12;
+    chartPage=Math.min(chartPage, Math.max(0,Math.ceil(all.length/size)-1));
+    const offset=chartPage*size;
+    points=all.slice(offset,offset+size);
+    document.querySelectorAll('[data-metric]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.metric===measure));
+    const stamp=JSON.stringify([measure,offset,all.length,points.map(a=>[a.username,a[measure]])]);
+    if(lastGraph===stamp&&all.length) return;
+    lastGraph=stamp;
+    if(!points.length){$('chart').innerHTML=emptyNote();return;}
+    const vals=points.map(a=>a[measure]),len=points.length;
+    const top=Math.max(1,...vals), mag=10**Math.floor(Math.log10(top/4))/5;
+    const tick=Math.max(measure==='value' ? .01 : 1,measure==='value' ? Math.ceil(top/(4*mag))*mag : Math.ceil(top/4));
+    const fmt=n=>measure==='value'?usd(n):num(n);
+    const short=n=>(measure==='value'?'$':'')+n.toLocaleString('en-US',{notation:'compact',maximumFractionDigits:2});
+    const bars=STYLE===1||len===1;
+    const pos=vals.map((n,i)=>[bars?(i+.5)*600/len:600*i/(len-1),200-50*n/tick]);
+    const d=curve(pos);
+    const line=`<path fill="url(#fade)" d="${d}V200H0Z"/><path class="inkLine" pathLength="1" fill="none" stroke="var(--accent)" stroke-width="2.7" vector-effect="non-scaling-stroke" d="${d}"/>`;
+    const w=Math.min(40,310/len);
+    const rects=pos.map(([x,y])=>`<rect class="barUp" x="${x-w/2}" y="${y}" width="${w}" height="${200-y}" rx="5" fill="url(#solid)"/>`).join('');
+    const grid=Array.from({length:5},(_,i)=>`<div class="rule" style="top:${i*25}%"><span>${short(tick*(4-i))}</span></div>`).join('');
+    const dots=pos.map(([x,y],i)=>`<button class="point ${bars?'barDot':''}" style="left:${x/6}%;top:${y/2}%" aria-label="${esc(points[i].username)} ${fmt(vals[i])}. Open inventory" data-account="${esc(points[i].username)}" data-index="${i}"></button>
+    <span class="code" style="left:${x/6}%">${esc(points[i].username.slice(0,2).toUpperCase())}</span>`).join('');
+    $('chart').innerHTML=`<div class="plot">${grid}
+    <svg class="plotShape" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true"><defs>
+    <linearGradient id="fade" x2="0" y2="1"><stop stop-color="var(--accent)" stop-opacity=".42"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".01"/></linearGradient>
+    <linearGradient id="solid" x2="0" y2="1"><stop stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".27"/></linearGradient>
+    </defs>${bars?rects:line}</svg>${dots}<div class="hint" hidden></div></div>
+    <div class="axis"><span>Accounts A–Z</span>${pages('graph',chartPage,size,all.length)}</div>`;
+}
+function chartTip(e){
+    const plot=e.target.closest('.plot');if(!plot)return;
+    const bounds=plot.getBoundingClientRect();
+    const nodes=[...plot.querySelectorAll('.point')];
+    const n=e.type==='focusin'?e.target:nodes.reduce((a,b)=>Math.abs(a.offsetLeft+bounds.left-e.clientX)<Math.abs(b.offsetLeft+bounds.left-e.clientX)?a:b);
+    if(!n?.dataset.index)return;
+    const tip=plot.querySelector('.hint'), a=points[+n.dataset.index];
+    tip.innerHTML=`${esc(a.username)}<b>${measure==='value'?usd(a.value):num(a[measure])}</b>`;
+    tip.hidden=false;
+    tip.style.left=Math.max(tip.offsetWidth/2-24,Math.min(n.offsetLeft,bounds.width-tip.offsetWidth/2+12))+'px';
+    tip.style.top=(n.offsetTop<60?n.offsetTop+17:n.offsetTop-tip.offsetHeight-11)+'px';
+    nodes.forEach(i=>i.classList.toggle('picked',i===n));
+}
+for(const type of ['pointermove','focusin'])$('chart').addEventListener(type,chartTip);
+for(const type of ['pointerleave','focusout'])$('chart').addEventListener(type,()=>{
+    const el=$('chart').querySelector('.hint');if(el)el.hidden=true;
+    $('chart').querySelector('.picked')?.classList.remove('picked');
+});
+function breakdown(rows){
+    const totals=new Map();
+    for(const a of rows)for(const it of a.items){
+        const cat=it.category.replace(/_/g,' ').trim().toLowerCase()||'Other';
+        totals.set(cat,(totals.get(cat)||0)+it.count);
+    }
+    let parts=Array.from(totals).sort((a,b)=>b[1]-a[1]);
+    if(parts.length>5)parts=[...parts.slice(0,4),['Remaining',parts.slice(4).reduce((s,p)=>s+p[1],0)]];
+    const stamp=JSON.stringify(parts);
+    if(stamp===lastMix)return;
+    lastMix=stamp;
+    if(!parts.length){$('mix').innerHTML='<div class="blank">No items to display.</div>';return;}
+    const count=totalOf(rows,'total');
+    let offset=0;
+    const ring=parts.map(([name,n],i)=>{
+        const span=100*n/count;
+        const segment=`<circle cx="60" cy="60" r="52" pathLength="100" stroke="${colors[i]}" stroke-width="12" fill="none" stroke-dasharray="${parts.length===1?100:Math.max(span*.85,span-1)} 100" stroke-dashoffset="${-offset}"/>`;
+        offset+=span; return segment;
+    }).join('');
+    $('mix').innerHTML=`<div class="wheel"><svg viewBox="0 0 120 120" aria-hidden="true">${ring}</svg><strong>${num(count)}</strong>Items</div><div class="legend">${parts.map(([name,n],i)=>{
+        const percent=Math.round(n/count*1000)/10;
+        return `<div style="--tone:${colors[i]};--pct:${percent}%" title="${num(n)} ${esc(name)}"><i></i><span>${esc(name)}</span><b>${percent}%</b></div>`;
+    }).join('')}</div>`;
+}
+function pages(key,idx,size,total){
+    if(total<=size)return '';
+    return `<div class="pager"><button data-${key}="-1" aria-label="Previous page" ${idx?'':'disabled'}>${glyph('prev',14)}</button>
+    ${idx*size+1}–${Math.min(total,(idx+1)*size)} of ${total}<button data-${key}="1" aria-label="Next page" ${(idx+1)*size>=total?'disabled':''}>${glyph('next',14)}</button></div>`;
+}
+function rowsTable(rows,activity=false){
+    if(!rows.length)return activity?emptyNote():'<div class="blank">No trades reported for these accounts.</div>';
+    const when=t=>t?`<time data-t="${t}" title="${esc(exact(t))}">${ago(Date.now()-t)}</time>`:'—';
+    return `<div class="scroll"><table class="data"><thead><tr><th>Account</th><th>Status</th><th>House</th>${activity?'<th>Houses</th><th>Check-in</th>':''}<th>Inventory value</th><th>Last trade</th></tr></thead><tbody>${rows.map(a=>{
+        const l=level(a);
+        const initials=esc(a.username.slice(0,2).toUpperCase());
+        const hue=colors[a.username.charCodeAt(0)%5]||colors[0];
+        return `<tr><td><button class="accountLink" data-account="${esc(a.username)}"><i style="--tone:${hue}">${initials}</i><span>${esc(a.username)}${a.group?`<small>${esc(a.group)}</small>`:''}</span></button></td>
+        <td><span class="badge ${l}" title="Last check-in ${esc(exact(a.seenAt))}">${{live:'Online',recent:'Away',stale:'Offline'}[l]}</span></td><td>${esc(a.house||'—')}</td>
+        ${activity?`<td class="${low(a)?'out':''}">${a.houses??'—'}</td><td>${when(a.seenAt)}</td>`:''}<td>${usd(a.value)}</td><td>${when(a.lastTradeAt)}</td></tr>`;
+    }).join('')}</tbody></table></div>`;
+}
+function tableContent(id,html){
+    const mount=$(id), scroll=mount.querySelector('.scroll')?.scrollLeft||0;
+    const active=mount.contains(document.activeElement)?document.activeElement.dataset.account:null;
+    mount.innerHTML=html;
+    const next=mount.querySelector('.scroll');
+    if(next) next.scrollLeft=scroll;
+    if(active) Array.from(mount.querySelectorAll('[data-account]')).find(el=>el.dataset.account===active)?.focus({preventScroll:true});
+}
+function updateBoard(){
+    if(!password || !['home','activity'].includes(S.view))return;
+    $('today').lastElementChild.textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric',year:'numeric'});
+    const g=JSON.stringify(GROUPS);
+    if(lastGroups!==g){
+        const prev=$('scope').value;
+        $('scope').innerHTML='<option value="">All groups</option>'+GROUPS.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
+        if(GROUPS.includes(prev))$('scope').value=prev;
+        lastGroups=g;
+    }
+    const rows=S.view==='home'?selected():logRows();
+    $('export').disabled=!rows.length;
+    if(S.view==='home'){
+        const sorted=rows.slice().sort(byName);
+        renderNumbers(sorted); drawChart(sorted); breakdown(rows);
+        tableContent('latest',rows.length?rowsTable(rows.filter(a=>a.lastTradeAt).sort((a,b)=>b.lastTradeAt-a.lastTradeAt).slice(0,STYLE===1?5:6)):emptyNote());
+    }else{
+        const size=20;
+        pageNo=Math.max(0,Math.min(pageNo,Math.ceil(rows.length/size)-1));
+        $('actCount').textContent=num(rows.length);
+        tableContent('log',rowsTable(rows.slice(pageNo*size,(pageNo+1)*size),true)+pages('log',pageNo,size,rows.length));
+    }
+}
+function csvExport(){
+    const rows=S.view==='home'?selected():logRows();
+    const iso=t=>t?new Date(t).toISOString():'';
+    const cell=v=>{
+        let s=String(v??'');
+        if(/^\s*[=+@-]/.test(s))s="'"+s;
+        return '"'+s.replaceAll('"','""')+'"';
+    };
+    const data=[['Account','Group','Status','House','Houses','Items','Pets','Value (USD)','Last trade (UTC)','Check-in (UTC)'],...rows.map(a=>[a.username,a.group,level(a),a.house,a.houses,a.total,a.pets,a.value.toFixed(2),iso(a.lastTradeAt),iso(a.seenAt)])];
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob(['\uFEFF'+data.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+    link.download=(SAMPLE?'sample-':'')+'house-trading-'+new Date().toISOString().slice(0,10)+'.csv'; link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+}
+$('export').onclick=csvExport;
+$('reveal').onclick=()=>{
+    const visible=$('pw').type==='text';
+    $('pw').type=visible?'password':'text';
+    $('reveal').setAttribute('aria-label',visible?'Show password':'Hide password');
+    $('reveal').setAttribute('aria-pressed',!visible);
+};
+function refilter(){pageNo=chartPage=0;updateBoard();}
+$('lookup').oninput=refilter;
+for(const id of ['health','order','scope'])$(id).onchange=refilter;
+document.addEventListener('keydown',e=>{
+    if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&password&&!$('actions').hidden&&!e.target.matches('input,textarea,select')&&$('modal').hidden){
+        e.preventDefault();$('lookup').focus();
+    }
+});
+$('app').addEventListener('click',e=>{
+    const b=e.target.closest('button');
+    if(!b||!password)return;
+    const d=b.dataset;
+    if(d.metric){measure=d.metric;drawChart(selected().sort(byName));}
+    if(d.graph){chartPage+=Number(d.graph);drawChart(selected().sort(byName));}
+    if(d.log){pageNo+=Number(d.log);updateBoard();window.scrollTo(0,0);}
+    if(d.clear!==undefined){$('lookup').value=$('scope').value=$('health').value='';refilter();}
+    if(d.jump==='activity'){$('health').value='';$('order').selectedIndex=0;pageNo=0;showView('activity');}
+    if(d.account||d.jump==='inv'){
+        state.group=d.account?'all':$('scope').value||'all';
+        state.q=$('q').value=d.account||$('lookup').value;
+        showView('inv');render();
+    }
+});
+ 
+ </script></body>
 </html>
